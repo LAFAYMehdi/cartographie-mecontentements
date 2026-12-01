@@ -37,9 +37,9 @@ Le LLM transforme chaque avis client en fiche structurée (secteur, aspects crit
 Créer un fichier `.env`, déjà exclu par le `.gitignore`, à ne jamais committer :
 
 ```bash
-LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_BASE_URL=https://api.mistral.ai/v1
 LLM_API_KEY=votre-clé
-LLM_MODEL=openai/gpt-oss-20b
+LLM_MODEL=mistral-small-latest
 ```
 
 ## Données
