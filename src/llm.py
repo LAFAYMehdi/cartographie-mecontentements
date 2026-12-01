@@ -1,0 +1,123 @@
+"""Appel au LLM : transforme le texte d'un avis en `Fiche` validée par Pydantic.
+
+Fonction principale : `extraire_fiche(texte, mode)`, avec deux modes de prompt :
+- "zero_shot" : consignes + schéma, sans exemple ;
+- "few_shot"  : mêmes consignes + 5 avis déjà annotés (data/few_shot.json).
+L'étape 5 comparera ces deux modes sur le jeu annoté à la main.
+
+On passe par le SDK `openai` car Mistral, Groq et Ollama exposent tous une API
+compatible OpenAI : changer de fournisseur revient à changer LLM_BASE_URL et
+LLM_MODEL dans le fichier .env, sans toucher au code.
+"""
+import json
+from pathlib import Path
+
+from openai import OpenAI
+from pydantic import ValidationError
+
+from src.config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+from src.schema import ECHELLE_GRAVITE, FAMILLES, Fiche
+
+# Nombre maximal d'appels pour un même avis. Au-delà, on abandonne plutôt que
+# de boucler indéfiniment (et de consommer le quota gratuit).
+NB_TENTATIVES = 3
+
+# max_retries : le SDK réessaie tout seul (avec une attente croissante) en cas
+# d'erreur réseau ou de limite de débit (HTTP 429), fréquente avec les offres gratuites.
+client = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, max_retries=5)
+
+CHEMIN_EXEMPLES = Path(__file__).resolve().parent.parent / "data" / "few_shot.json"
+EXEMPLES = json.loads(CHEMIN_EXEMPLES.read_text(encoding="utf-8"))
+# Garde-fou : un exemple mal annoté apprendrait une erreur au LLM. On vérifie
+# donc que chaque fiche d'exemple respecte le schéma dès le chargement.
+for exemple in EXEMPLES:
+    Fiche.model_validate(exemple["fiche"])
+
+
+def construire_prompt_systeme() -> str:
+    """Rédige les consignes communes aux deux modes : rôle, familles, gravité, schéma JSON.
+
+    Le schéma JSON de `Fiche` contient les descriptions de chaque champ
+    (`Field(description=...)`) : c'est ainsi que le LLM apprend le sens attendu
+    de chaque valeur, et pas seulement le format.
+    """
+    familles = "\n".join(f"- {nom} : {definition}" for nom, definition in FAMILLES.items())
+    schema = json.dumps(Fiche.model_json_schema(), ensure_ascii=False, indent=2)
+    return f"""Tu analyses des avis clients négatifs ou mitigés, rédigés en français.
+Pour chaque avis, tu remplis une fiche structurée.
+
+Familles d'aspects autorisées (choisis la famille dont la définition correspond le mieux à chaque aspect cité) :
+{familles}
+
+Échelle de gravité :
+{ECHELLE_GRAVITE}
+
+Réponds UNIQUEMENT par un objet JSON conforme à ce schéma, sans texte autour :
+{schema}"""
+
+
+PROMPT_SYSTEME = construire_prompt_systeme()
+
+
+def construire_messages(texte: str, mode: str) -> list[dict]:
+    """Assemble la liste de messages envoyée au LLM pour un avis.
+
+    En few-shot, chaque exemple devient un échange « avis de l'utilisateur ->
+    fiche JSON de l'assistant ». Le LLM imite ensuite ce format de réponse et
+    ces choix (ex. « service » au restaurant -> personnel_accueil).
+    """
+    messages = [{"role": "system", "content": PROMPT_SYSTEME}]
+    if mode == "few_shot":
+        for exemple in EXEMPLES:
+            messages.append({"role": "user", "content": exemple["texte"]})
+            messages.append(
+                {"role": "assistant", "content": json.dumps(exemple["fiche"], ensure_ascii=False)}
+            )
+    messages.append({"role": "user", "content": texte})
+    return messages
+
+
+def extraire_fiche(texte: str, mode: str = "zero_shot") -> Fiche:
+    """Envoie un avis au LLM et renvoie la fiche validée.
+
+    Si la réponse n'est pas un JSON valide ou ne respecte pas le schéma
+    (secteur inventé, gravité 7…), on renvoie au LLM sa réponse et le message
+    d'erreur de Pydantic, puis on redemande, jusqu'à NB_TENTATIVES appels.
+    Lève une RuntimeError si aucune tentative ne réussit.
+    """
+    if mode not in ("zero_shot", "few_shot"):
+        raise ValueError(f"mode inconnu : {mode!r} (attendu : 'zero_shot' ou 'few_shot')")
+
+    messages = construire_messages(texte, mode)
+    for tentative in range(1, NB_TENTATIVES + 1):
+        reponse = client.chat.completions.create(
+            model=LLM_MODEL,
+            messages=messages,
+            # Température 0 : le modèle choisit toujours le mot le plus probable.
+            # Les résultats sont ainsi (presque) reproductibles, ce qu'il faut pour
+            # une extraction et pour comparer équitablement zero-shot et few-shot.
+            temperature=0,
+            # Sortie structurée : le fournisseur contraint la réponse à suivre le
+            # schéma JSON de Fiche (mêmes clés, mêmes valeurs autorisées).
+            # Le simple mode {"type": "json_object"} ne suffisait pas : testé avec
+            # Mistral, le modèle recopiait la structure du schéma
+            # ({"description": ..., "properties": {...}}) au lieu de remplir la fiche.
+            # Pydantic revérifie quand même tout juste après (bornes, nombre d'aspects…),
+            # car tous les fournisseurs n'appliquent pas ces contraintes.
+            response_format={
+                "type": "json_schema",
+                "json_schema": {"name": "Fiche", "schema": Fiche.model_json_schema(), "strict": True},
+            },
+        )
+        contenu = reponse.choices[0].message.content
+        try:
+            return Fiche.model_validate_json(contenu)
+        except ValidationError as erreur:
+            print(f"Tentative {tentative}/{NB_TENTATIVES} : fiche invalide, nouvel essai.")
+            # On montre l'erreur au LLM : corriger une réponse précise marche mieux
+            # que relancer la même question à température 0 (qui redonnerait la même réponse).
+            messages = messages + [
+                {"role": "assistant", "content": contenu},
+                {"role": "user", "content": f"Ta réponse ne respecte pas le schéma :\n{erreur}\nRenvoie le JSON corrigé."},
+            ]
+    raise RuntimeError(f"Aucune fiche valide après {NB_TENTATIVES} tentatives pour l'avis : {texte[:80]}…")

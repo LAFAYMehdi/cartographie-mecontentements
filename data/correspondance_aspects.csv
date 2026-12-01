@@ -1,95 +1,95 @@
-aspect_brut,famille_proposee,ambigu,remarque
-délais,delai_attente,,
-accueil,personnel_accueil,,
-support,service_client,,
-prix,prix_facturation,,
-service,service_client,oui,au restaurant : service en salle -> personnel_accueil
-sécurité,securite,,
-assistance,service_client,,
-diagnostic,qualite_produit,,qualité de la prestation (réparation/santé)
-bruit,confort_equipement,,
-qualité,qualite_produit,,
-fiabilité,fiabilite_technique,,
-devis,prix_facturation,,
-file d'attente,delai_attente,,
-animation,qualite_produit,,
-consommation,qualite_produit,oui,électroménager : peut aussi relever de prix_facturation
-taille,qualite_produit,,
-état du véhicule,confort_equipement,oui,ou qualite_produit
-signalétique,communication_information,,
-mode d'emploi,communication_information,,
-coupe,qualite_produit,,
-assurance,demarches_contrat,oui,location de voiture : ou prix_facturation
-relevé,prix_facturation,,relevé de compteur (énergie)
-caution,prix_facturation,,
-matières,qualite_produit,,
-retours,demarches_contrat,,
-programmation,qualite_produit,,
-billetterie,demarches_contrat,,
-visite,qualite_produit,oui,immobilier : ou personnel_accueil
-honoraires,prix_facturation,,
-garantie,demarches_contrat,,
-vol,qualite_produit,oui,voyage : retards -> delai_attente
-contrat,demarches_contrat,,
-dates,qualite_produit,,dates de péremption (alimentaire)
-conseils,personnel_accueil,,
-facturation,prix_facturation,,
-hôtel,qualite_produit,,prestation hôtelière d'un voyage
-service client,service_client,,
-dossier,demarches_contrat,,
-contenu,qualite_produit,,
-horaires,delai_attente,oui,ou communication_information
-réservation,demarches_contrat,,
-clarté des démarches,communication_information,oui,ou demarches_contrat
-ergonomie,confort_equipement,,confort d'usage (application)
-pédagogie,qualite_produit,,
-origine,qualite_produit,,
-plateforme,fiabilite_technique,,
-performances,fiabilite_technique,,
-emballage,qualite_produit,,
-fraîcheur,qualite_produit,,
-son,confort_equipement,,
-lumières,confort_equipement,,
-mises à jour,fiabilite_technique,,
-organisation,qualite_produit,oui,événement : ou communication_information
-contact livreur,personnel_accueil,,
-publicités,confort_equipement,,gêne d'usage (application)
-interface,confort_equipement,,confort d'usage (logiciel)
-stabilité,fiabilite_technique,,
-ponctualité,delai_attente,,
-confort,confort_equipement,,
-tarif,prix_facturation,,
-prise de rendez-vous,delai_attente,oui,ou demarches_contrat
-information,communication_information,,
-écoute,personnel_accueil,,
-bagages,qualite_produit,oui,transport : ou fiabilite_technique
-attente,delai_attente,,
-créneau,delai_attente,,
-suivi,communication_information,,suivi de colis (livraison)
-conseiller,personnel_accueil,,
-colis,qualite_produit,,état du colis
-conseil,personnel_accueil,,
-installation,fiabilite_technique,,
-intégrations,fiabilite_technique,,
-application,fiabilite_technique,,
-facture,prix_facturation,,
-frais,prix_facturation,,
-réseau,fiabilite_technique,,
-box,fiabilite_technique,,
-SAV,service_client,,
-hygiène,proprete_hygiene,,
-rayons,confort_equipement,oui,retail : tenue des rayons -> proprete_hygiene ?
-stock,qualite_produit,oui,disponibilité des produits
-plats,qualite_produit,,
-virement,fiabilite_technique,oui,ou delai_attente
-desserts,qualite_produit,,
-petit-déjeuner,qualite_produit,,
-encaissement,delai_attente,oui,attente en caisse ; ou personnel_accueil
-débit,fiabilite_technique,,
-chambre,confort_equipement,,
-literie,confort_equipement,,
-cuisson,qualite_produit,,
-carte des vins,qualite_produit,,
-emplacement,confort_equipement,,
-ambiance,confort_equipement,,
-propreté,proprete_hygiene,,
+aspect_brut,famille_proposee,famille,ambigu,decision
+délais,delai_attente,delai_disponibilite,,famille delai_attente élargie à la disponibilité
+accueil,personnel_accueil,personnel_accueil,,
+support,service_client,service_client,,
+prix,prix_facturation,prix_facturation,,
+service,service_client,service_client,oui,"ambigu tranché : sens majoritaire (assurance, e-commerce) ; au restaurant le LLM peut choisir personnel_accueil selon le contexte"
+sécurité,securite,securite,,
+assistance,service_client,service_client,,
+diagnostic,qualite_produit,qualite_prestation,,"réparation/santé : travail rendu par un professionnel, pas un bien matériel"
+bruit,confort_equipement,confort_equipement,,
+qualité,qualite_produit,qualite_produit,,
+fiabilité,fiabilite_technique,fiabilite_technique,,
+devis,prix_facturation,prix_facturation,,
+file d'attente,delai_attente,delai_disponibilite,,famille delai_attente élargie à la disponibilité
+animation,qualite_produit,qualite_prestation,,"loisirs : travail rendu par un professionnel, pas un bien matériel"
+consommation,qualite_produit,qualite_produit,oui,"ambigu tranché : consommation d'un appareil = caractéristique du produit, pas une facture"
+taille,qualite_produit,qualite_produit,,
+état du véhicule,confort_equipement,confort_equipement,oui,ambigu tranché : le véhicule loué est l'équipement mis à disposition
+signalétique,communication_information,communication_information,,
+mode d'emploi,communication_information,communication_information,,
+coupe,qualite_produit,qualite_produit,,
+assurance,demarches_contrat,demarches_contrat,oui,"ambigu tranché : location de voiture, la plainte porte sur les conditions du contrat d'assurance"
+relevé,prix_facturation,prix_facturation,,relevé de compteur (énergie)
+caution,prix_facturation,prix_facturation,,
+matières,qualite_produit,qualite_produit,,
+retours,demarches_contrat,demarches_contrat,,
+programmation,qualite_produit,qualite_prestation,,"culture : choix des spectacles, travail rendu par un professionnel, pas un bien matériel"
+billetterie,demarches_contrat,demarches_contrat,,
+visite,qualite_produit,qualite_prestation,oui,ambigu tranché : la visite immobilière est une prestation de l'agent ; l'amabilité relèverait de personnel_accueil
+honoraires,prix_facturation,prix_facturation,,
+garantie,demarches_contrat,demarches_contrat,,
+vol,qualite_produit,qualite_prestation,oui,ambigu tranché : le vol est la prestation vendue par l'agence ; un retard explicite serait plutôt delai_disponibilite
+contrat,demarches_contrat,demarches_contrat,,
+dates,qualite_produit,qualite_produit,,dates de péremption (alimentaire)
+conseils,personnel_accueil,personnel_accueil,,
+facturation,prix_facturation,prix_facturation,,
+hôtel,qualite_produit,qualite_prestation,,voyage/agence : l'hôtel est une prestation incluse dans le voyage vendu
+service client,service_client,service_client,,
+dossier,demarches_contrat,demarches_contrat,,
+contenu,qualite_produit,qualite_prestation,,"contenu d'une formation : travail rendu par un professionnel, pas un bien matériel"
+horaires,delai_attente,delai_disponibilite,oui,"ambigu tranché : horaires d'ouverture = disponibilité du service, pas un défaut d'information"
+réservation,demarches_contrat,demarches_contrat,,
+clarté des démarches,communication_information,communication_information,oui,"ambigu tranché : le reproche est le manque d'explication, pas la démarche elle-même"
+ergonomie,confort_equipement,confort_equipement,,confort d'usage (application)
+pédagogie,qualite_produit,qualite_prestation,,"formation : travail rendu par un professionnel, pas un bien matériel"
+origine,qualite_produit,qualite_produit,,
+plateforme,fiabilite_technique,fiabilite_technique,,
+performances,fiabilite_technique,fiabilite_technique,,
+emballage,qualite_produit,qualite_produit,,
+fraîcheur,qualite_produit,qualite_produit,,
+son,confort_equipement,confort_equipement,,
+lumières,confort_equipement,confort_equipement,,
+mises à jour,fiabilite_technique,fiabilite_technique,,
+organisation,qualite_produit,qualite_prestation,oui,"ambigu tranché : l'organisation d'un événement est le cœur de la prestation, pas une simple information"
+contact livreur,personnel_accueil,personnel_accueil,,
+publicités,confort_equipement,confort_equipement,,gêne d'usage (application)
+interface,confort_equipement,confort_equipement,,confort d'usage (logiciel)
+stabilité,fiabilite_technique,fiabilite_technique,,
+ponctualité,delai_attente,delai_disponibilite,,famille delai_attente élargie à la disponibilité
+confort,confort_equipement,confort_equipement,,
+tarif,prix_facturation,prix_facturation,,
+prise de rendez-vous,delai_attente,delai_disponibilite,oui,"ambigu tranché : la plainte porte sur la difficulté à obtenir un rendez-vous, pas sur la démarche"
+information,communication_information,communication_information,,
+écoute,personnel_accueil,personnel_accueil,,
+bagages,qualite_produit,qualite_prestation,oui,"ambigu tranché : bagages perdus ou abîmés = prestation de transport mal rendue, pas une panne technique"
+attente,delai_attente,delai_disponibilite,,famille delai_attente élargie à la disponibilité
+créneau,delai_attente,delai_disponibilite,,livraison : pas de créneau disponible
+suivi,communication_information,communication_information,,suivi de colis (livraison)
+conseiller,personnel_accueil,personnel_accueil,,
+colis,qualite_produit,qualite_produit,,état du colis
+conseil,personnel_accueil,personnel_accueil,,
+installation,fiabilite_technique,fiabilite_technique,,
+intégrations,fiabilite_technique,fiabilite_technique,,
+application,fiabilite_technique,fiabilite_technique,,
+facture,prix_facturation,prix_facturation,,
+frais,prix_facturation,prix_facturation,,
+réseau,fiabilite_technique,fiabilite_technique,,
+box,fiabilite_technique,fiabilite_technique,,
+SAV,service_client,service_client,,
+hygiène,proprete_hygiene,proprete_hygiene,,
+rayons,confort_equipement,confort_equipement,oui,ambigu tranché : aménagement et tenue du magasin ; la saleté explicite irait dans proprete_hygiene
+stock,qualite_produit,delai_disponibilite,oui,ambigu tranché : produit indisponible = le client n'obtient pas ce qu'il veut au moment voulu
+plats,qualite_produit,qualite_produit,,
+virement,fiabilite_technique,delai_disponibilite,oui,"ambigu tranché : banque, la plainte typique est un virement lent ; une panne d'application irait dans fiabilite_technique"
+desserts,qualite_produit,qualite_produit,,
+petit-déjeuner,qualite_produit,qualite_produit,,
+encaissement,delai_attente,delai_disponibilite,oui,"ambigu tranché : en magasin, la plainte typique est l'attente en caisse"
+débit,fiabilite_technique,fiabilite_technique,,
+chambre,confort_equipement,confort_equipement,,
+literie,confort_equipement,confort_equipement,,
+cuisson,qualite_produit,qualite_produit,,
+carte des vins,qualite_produit,qualite_produit,,
+emplacement,confort_equipement,confort_equipement,,
+ambiance,confort_equipement,confort_equipement,,
+propreté,proprete_hygiene,proprete_hygiene,,
