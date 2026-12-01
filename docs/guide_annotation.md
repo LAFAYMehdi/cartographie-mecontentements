@@ -18,7 +18,7 @@ Règles :
 
 ## Format des colonnes
 
-Ouvrez le fichier dans Excel (double-clic). Enregistrez-le en gardant le format **CSV UTF-8 (délimité par des points-virgules)**.
+Ouvrez le fichier dans Excel (double-clic). Enregistrez avec **Ctrl+S**, puis répondez « Conserver le format actuel » : le fichier reste un CSV UTF-8 séparé par des `;`. Si vous passez par « Enregistrer sous », choisissez **CSV UTF-8 (délimité par des virgules)** : malgré son nom, Excel en français utilise alors le `;`.
 
 | Colonne | Contenu | Exemple |
 |---|---|---|
