@@ -15,6 +15,39 @@ Règles :
 - **N'utilisez pas de LLM**, même pour « vérifier » : on veut une référence humaine pour juger le LLM.
 - Jugez sur le **texte seul**, comme le LLM. La note de l'avis n'est volontairement pas dans le fichier.
 - Ne modifiez pas les colonnes `id_source` et `text`, ni l'ordre des lignes.
+- N'ouvrez pas `data/annotation/selection.csv` avant d'avoir fini : il contient la note et le secteur de chaque avis.
+
+## Procédure pas à pas
+
+Toutes les commandes se lancent dans PowerShell, à la racine du dépôt.
+
+1. **Récupérer la branche** (une fois) :
+   ```powershell
+   git fetch origin
+   git checkout claude/etape4-annotation-df83f6
+   ```
+2. **Préparer Python** (une fois, si le dossier `.venv` n'existe pas) :
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+   Si l'activation est refusée : `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, puis réessayer. Aux sessions suivantes, seule la ligne `Activate.ps1` est utile.
+3. **Lire ce guide en entier**, surtout les règles de décision et les exemples (10 minutes).
+4. **Annoter seul** son fichier (A : environ 1 h à 1 h 30 ; B : environ 25 minutes). On peut contrôler son format à tout moment, même à moitié rempli (les lignes vides sont ignorées) :
+   ```powershell
+   python scripts/03b_verifier_annotations.py
+   ```
+5. **Envoyer son fichier** quand les deux ont fini. Fermer Excel, puis (B remplace `A` par `B`) :
+   ```powershell
+   git add data/annotation/annotateur_A.csv
+   git commit -m "Annotation A"
+   git pull
+   git push
+   ```
+6. **Vérifier et mesurer l'accord** (un seul membre, après avoir récupéré les deux fichiers avec `git pull`) : lancer `python scripts/03b_verifier_annotations.py`, faire corriger les erreurs signalées, noter les chiffres d'accord affichés.
+7. **Trancher les désaccords ensemble** : remplir la colonne `valeur_retenue` de `data/annotation/desaccords.csv` (détails à la fin de ce guide).
+8. **Produire la référence** : `python scripts/03b_verifier_annotations.py --finaliser`, qui écrit `data/annotations.csv`.
 
 ## Format des colonnes
 
