@@ -45,3 +45,13 @@ LLM_MODEL=mistral-small-latest
 ## Données
 
 [BenGaia/avis-clients](https://huggingface.co/datasets/BenGaia/avis-clients), Hugging Face, licence CC BY 4.0.
+
+`python scripts/01_prepare_data.py` télécharge la conversion Parquet du jeu (révision figée), puis écrit :
+
+- `data/avis_clients.parquet` : le jeu complet (15 000 avis, ~700 Ko, committé pour travailler hors connexion) ;
+- `data/sample.parquet` : 1 000 avis négatifs (`rating <= 5`), échantillon stratifié secteur × note, `random_state = 42` ;
+- `data/aspects_bruts.csv` : les 94 aspects bruts des avis négatifs et leur fréquence.
+
+`data/correspondance_aspects.csv` propose, à la main, une famille pour chaque aspect brut (11 familles, lignes ambiguës signalées). L'exploration est dans `notebooks/01_exploration.ipynb`, les figures dans `results/etape2_*.png`.
+
+**Limites des données.** Les avis sont synthétiques : chacun suit un gabarit (une ouverture, 2 à 4 aspects suivis d'un qualificatif parmi 5, puis des phrases génériques), avec exactement 1 500 avis par note. Le vocabulaire est donc pauvre (94 aspects), le secteur est écrit entre parenthèses dans 80 % des avis et se devine presque toujours par les aspects dans le reste. Le jeu sert à démontrer la méthode, pas à mesurer la robustesse du LLM sur de vrais avis. La fiche du jeu annonce des colonnes `input`/`output` alors que le fichier contient `text` et `rating`, et le dépôt ne fournit qu'un JSONL (on utilise la conversion Parquet automatique de Hugging Face). Enfin, la note 5 contient des avis mitigés, voire plutôt positifs (« Globalement satisfaisant »).

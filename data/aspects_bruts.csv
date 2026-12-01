@@ -1,0 +1,95 @@
+aspect_brut,frequence,secteurs
+délais,1213,assurance|e-commerce|immobilier|livraison|réparation|service public
+accueil,1015,culture|location de voiture|retail|service public|événement
+support,784,assurance|e-commerce|logiciel/SaaS|éducation/formation
+prix,708,assurance|e-commerce|logiciel/SaaS|retail
+service,506,assurance|e-commerce|restaurant
+sécurité,396,banque|loisirs
+assistance,389,banque|voyage/agence
+diagnostic,385,réparation|santé
+bruit,380,hôtel|électroménager
+qualité,363,assurance|e-commerce
+fiabilité,254,électroménager
+devis,248,réparation
+animation,247,loisirs
+file d'attente,247,loisirs
+consommation,246,électroménager
+taille,245,mode
+état du véhicule,244,location de voiture
+signalétique,241,culture
+mode d'emploi,240,électroménager
+coupe,239,mode
+assurance,238,location de voiture
+caution,238,location de voiture
+relevé,238,énergie
+matières,237,mode
+retours,235,mode
+programmation,234,culture
+billetterie,232,culture
+honoraires,231,immobilier
+visite,231,immobilier
+garantie,228,réparation
+vol,228,voyage/agence
+conseils,227,voyage/agence
+contrat,227,énergie
+dates,227,alimentaire
+facturation,227,énergie
+hôtel,227,voyage/agence
+service client,225,énergie
+dossier,223,immobilier
+contenu,222,éducation/formation
+horaires,220,service public
+réservation,219,loisirs
+clarté des démarches,217,service public
+ergonomie,217,application mobile
+pédagogie,214,éducation/formation
+origine,213,alimentaire
+plateforme,213,éducation/formation
+performances,212,application mobile
+emballage,211,alimentaire
+fraîcheur,210,alimentaire
+lumières,210,événement
+son,210,événement
+mises à jour,208,application mobile
+organisation,205,événement
+contact livreur,204,livraison
+publicités,202,application mobile
+interface,193,logiciel/SaaS
+stabilité,188,logiciel/SaaS
+ponctualité,185,transport
+confort,184,transport
+tarif,183,transport
+information,181,transport
+prise de rendez-vous,181,santé
+écoute,176,santé
+attente,175,santé
+bagages,175,transport
+créneau,172,livraison
+suivi,170,livraison
+conseiller,167,banque
+colis,166,livraison
+conseil,162,retail
+installation,159,télécom
+application,158,banque
+intégrations,158,logiciel/SaaS
+facture,157,télécom
+frais,156,banque
+SAV,153,télécom
+box,153,télécom
+réseau,153,télécom
+hygiène,152,santé
+rayons,149,retail
+plats,148,restaurant
+stock,148,retail
+virement,148,banque
+desserts,147,restaurant
+petit-déjeuner,147,hôtel
+encaissement,145,retail
+chambre,142,hôtel
+débit,142,télécom
+literie,141,hôtel
+cuisson,138,restaurant
+carte des vins,137,restaurant
+emplacement,136,hôtel
+ambiance,135,restaurant
+propreté,123,hôtel

@@ -1,0 +1,95 @@
+aspect_brut,famille_proposee,ambigu,remarque
+délais,delai_attente,,
+accueil,personnel_accueil,,
+support,service_client,,
+prix,prix_facturation,,
+service,service_client,oui,au restaurant : service en salle -> personnel_accueil
+sécurité,securite,,
+assistance,service_client,,
+diagnostic,qualite_produit,,qualité de la prestation (réparation/santé)
+bruit,confort_equipement,,
+qualité,qualite_produit,,
+fiabilité,fiabilite_technique,,
+devis,prix_facturation,,
+file d'attente,delai_attente,,
+animation,qualite_produit,,
+consommation,qualite_produit,oui,électroménager : peut aussi relever de prix_facturation
+taille,qualite_produit,,
+état du véhicule,confort_equipement,oui,ou qualite_produit
+signalétique,communication_information,,
+mode d'emploi,communication_information,,
+coupe,qualite_produit,,
+assurance,demarches_contrat,oui,location de voiture : ou prix_facturation
+relevé,prix_facturation,,relevé de compteur (énergie)
+caution,prix_facturation,,
+matières,qualite_produit,,
+retours,demarches_contrat,,
+programmation,qualite_produit,,
+billetterie,demarches_contrat,,
+visite,qualite_produit,oui,immobilier : ou personnel_accueil
+honoraires,prix_facturation,,
+garantie,demarches_contrat,,
+vol,qualite_produit,oui,voyage : retards -> delai_attente
+contrat,demarches_contrat,,
+dates,qualite_produit,,dates de péremption (alimentaire)
+conseils,personnel_accueil,,
+facturation,prix_facturation,,
+hôtel,qualite_produit,,prestation hôtelière d'un voyage
+service client,service_client,,
+dossier,demarches_contrat,,
+contenu,qualite_produit,,
+horaires,delai_attente,oui,ou communication_information
+réservation,demarches_contrat,,
+clarté des démarches,communication_information,oui,ou demarches_contrat
+ergonomie,confort_equipement,,confort d'usage (application)
+pédagogie,qualite_produit,,
+origine,qualite_produit,,
+plateforme,fiabilite_technique,,
+performances,fiabilite_technique,,
+emballage,qualite_produit,,
+fraîcheur,qualite_produit,,
+son,confort_equipement,,
+lumières,confort_equipement,,
+mises à jour,fiabilite_technique,,
+organisation,qualite_produit,oui,événement : ou communication_information
+contact livreur,personnel_accueil,,
+publicités,confort_equipement,,gêne d'usage (application)
+interface,confort_equipement,,confort d'usage (logiciel)
+stabilité,fiabilite_technique,,
+ponctualité,delai_attente,,
+confort,confort_equipement,,
+tarif,prix_facturation,,
+prise de rendez-vous,delai_attente,oui,ou demarches_contrat
+information,communication_information,,
+écoute,personnel_accueil,,
+bagages,qualite_produit,oui,transport : ou fiabilite_technique
+attente,delai_attente,,
+créneau,delai_attente,,
+suivi,communication_information,,suivi de colis (livraison)
+conseiller,personnel_accueil,,
+colis,qualite_produit,,état du colis
+conseil,personnel_accueil,,
+installation,fiabilite_technique,,
+intégrations,fiabilite_technique,,
+application,fiabilite_technique,,
+facture,prix_facturation,,
+frais,prix_facturation,,
+réseau,fiabilite_technique,,
+box,fiabilite_technique,,
+SAV,service_client,,
+hygiène,proprete_hygiene,,
+rayons,confort_equipement,oui,retail : tenue des rayons -> proprete_hygiene ?
+stock,qualite_produit,oui,disponibilité des produits
+plats,qualite_produit,,
+virement,fiabilite_technique,oui,ou delai_attente
+desserts,qualite_produit,,
+petit-déjeuner,qualite_produit,,
+encaissement,delai_attente,oui,attente en caisse ; ou personnel_accueil
+débit,fiabilite_technique,,
+chambre,confort_equipement,,
+literie,confort_equipement,,
+cuisson,qualite_produit,,
+carte des vins,qualite_produit,,
+emplacement,confort_equipement,,
+ambiance,confort_equipement,,
+propreté,proprete_hygiene,,
