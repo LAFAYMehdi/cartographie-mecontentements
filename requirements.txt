@@ -1,0 +1,10 @@
+gradio
+pandas
+pyarrow
+scikit-learn
+openai
+pydantic
+python-dotenv
+joblib
+matplotlib
+huggingface_hub
