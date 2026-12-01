@@ -1,0 +1,62 @@
+[
+  {
+    "id_source": 267,
+    "pourquoi": "restaurant, gravité 5, en colère ; « service » au restaurant = service en salle (personnel_accueil), pas service client",
+    "texte": "Franchement nul pour ce service (restaurant). cuisson mal géré ; service problématique ; ambiance mal géré. Multiples erreurs, aucun suivi et aucune solution proposée malgré plusieurs relances. Plus jamais.",
+    "fiche": {
+      "secteur": "restaurant",
+      "aspects": ["qualite_produit", "personnel_accueil", "confort_equipement"],
+      "aspects_bruts": ["cuisson", "service", "ambiance"],
+      "ton": "en_colere",
+      "gravite": 5
+    }
+  },
+  {
+    "id_source": 133,
+    "pourquoi": "location de voiture, gravité 4, déçu ; deux aspects seulement",
+    "texte": "Grosse déception pour ce service (location de voiture). caution mal géré ; assurance problématique. Multiples erreurs, aucun suivi et aucune solution proposée malgré plusieurs relances. Je déconseille fortement.",
+    "fiche": {
+      "secteur": "location de voiture",
+      "aspects": ["prix_facturation", "demarches_contrat"],
+      "aspects_bruts": ["caution", "assurance"],
+      "ton": "decu",
+      "gravite": 4
+    }
+  },
+  {
+    "id_source": 905,
+    "pourquoi": "secteur absent du texte (à déduire), gravité 3, agacé ; pédagogie/contenu = qualite_prestation, pas qualite_produit",
+    "texte": "Beaucoup de soucis. contenu problématique ; plateforme décevant ; support mal géré ; pédagogie mal géré. À corriger rapidement.",
+    "fiche": {
+      "secteur": "éducation/formation",
+      "aspects": ["qualite_prestation", "fiabilite_technique", "service_client"],
+      "aspects_bruts": ["contenu", "plateforme", "support", "pédagogie"],
+      "ton": "agace",
+      "gravite": 3
+    }
+  },
+  {
+    "id_source": 892,
+    "pourquoi": "banque, gravité 3, déçu ; virement lent = delai_disponibilite",
+    "texte": "Assez mauvais pour ce service (banque). sécurité mal géré ; virement mal géré ; assistance décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état.",
+    "fiche": {
+      "secteur": "banque",
+      "aspects": ["securite", "delai_disponibilite", "service_client"],
+      "aspects_bruts": ["sécurité", "virement", "assistance"],
+      "ton": "decu",
+      "gravite": 3
+    }
+  },
+  {
+    "id_source": 843,
+    "pourquoi": "avis mitigé (note 5), secteur absent du texte, gravité 2 ; stock = delai_disponibilite",
+    "texte": "Correct sans plus. stock correct mais peut s’améliorer ; rayons correct mais pas parfait. Je reste partagé.",
+    "fiche": {
+      "secteur": "retail",
+      "aspects": ["delai_disponibilite", "confort_equipement"],
+      "aspects_bruts": ["stock", "rayons"],
+      "ton": "mitige",
+      "gravite": 2
+    }
+  }
+]
