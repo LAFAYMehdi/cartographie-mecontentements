@@ -18,7 +18,7 @@ Puis ouvrir http://127.0.0.1:7860.
 
 | Onglet | Contenu |
 |---|---|
-| **Analyser un avis** | Texte saisi → fiche structurée (LLM, few-shot) → groupe prédit par le modèle chargé → portrait du groupe. |
+| **Analyser un avis** | Texte saisi → fiche structurée (LLM, few-shot) → groupe prédit par le modèle chargé → portrait du groupe, avec l'avis placé par une étoile sur le nuage ACP et un message quand le modèle hésite entre deux groupes. |
 | **Cartographie** | Un tableau coloré groupes × familles d'aspects, des barres des groupes pour le secteur choisi, les 1 000 avis en 2D (ACP) colorés par groupe et les 6 portraits. |
 | **Expériences** | Les tableaux et figures des étapes 5 et 7. |
 
@@ -29,6 +29,11 @@ Puis ouvrir http://127.0.0.1:7860.
 - **Import tardif du LLM** : `src/config.py` refuse de se charger sans clé. L'application ne l'importe qu'au moment d'analyser un texte nouveau, pour démarrer même sans clé.
 - **Erreurs** : clé absente ou refusée, quota dépassé, réseau coupé, fiche invalide donnent chacun un message clair, sans plantage.
 - **ACP calculée au démarrage** : elle sert seulement à dessiner, le groupe vient du modèle sauvegardé.
+
+## « Vous êtes ici » et « le modèle hésite »
+
+- **L'étoile** est la projection de l'avis par la même ACP que le nuage. Les points du nuage sont très légèrement décalés au hasard pour ne pas s'empiler ; l'étoile ne l'est pas.
+- **L'hésitation** : on compare la distance de l'avis au centre le plus proche et au deuxième. Si la première vaut au moins 0,85 fois la seconde, on le signale. Cela concerne environ 25 % des avis du jeu, ce qui illustre que les groupes sont peu séparés. Le seuil 0,85 est un choix, pas un résultat.
 
 ## Ce qui a été vérifié
 
