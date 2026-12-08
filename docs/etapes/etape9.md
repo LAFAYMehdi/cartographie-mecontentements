@@ -37,7 +37,7 @@ Puis ouvrir http://127.0.0.1:7860.
 - Les onglets Cartographie et Expériences s'affichent ; le filtre fonctionne pour chaque secteur.
 - Pour les 1 000 avis du jeu, le groupe prédit par l'application est celui de l'étape 7.
 
-**Pas encore vérifié** : l'analyse d'un texte nouveau avec une clé d'API (appel réel au LLM).
+- Texte nouveau avec une clé : « Ma box coupe sans arrêt et le service client ne répond pas. » donne télécom, fiabilité technique et service client, groupe « Pannes techniques ».
 
 ## Limites
 
