@@ -1,0 +1,229 @@
+"""Application Gradio : cartographie des mécontentements (étape 9).
+
+Les deux notions du projet y sont indispensables :
+- la sortie structurée du LLM transforme un avis libre en `Fiche` ;
+- le clustering (modèle entraîné à l'étape 7) range cette fiche dans un groupe.
+
+Le modèle, les portraits et les fiches sont chargés une fois au démarrage ; rien
+n'est réentraîné pendant l'utilisation. Sans clé d'API, l'application démarre
+quand même : les avis du jeu ont une fiche pré-calculée (étape 6).
+
+Lancement depuis la racine du dépôt :
+    python app.py
+"""
+import json
+from pathlib import Path
+
+import gradio as gr
+import joblib
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import PCA
+
+RACINE = Path(__file__).resolve().parent
+DATA = RACINE / "data"
+MODELES = RACINE / "models"
+RESULTATS = RACINE / "results"
+TOUS = "Tous les secteurs"
+LIBELLES_TON = {"mitige": "mitigé", "decu": "déçu", "agace": "agacé", "en_colere": "en colère"}
+
+
+LIBELLES_FAMILLE = {
+    "prix_facturation": "prix et facturation",
+    "qualite_produit": "qualité du produit",
+    "qualite_prestation": "qualité de la prestation",
+    "delai_disponibilite": "délais et disponibilité",
+    "service_client": "service client",
+    "personnel_accueil": "personnel et accueil",
+    "demarches_contrat": "démarches et contrat",
+    "communication_information": "communication et information",
+    "fiabilite_technique": "fiabilité technique",
+    "confort_equipement": "confort et équipement",
+    "proprete_hygiene": "propreté et hygiène",
+    "securite": "sécurité",
+}
+
+
+def libelle(famille: str) -> str:
+    return LIBELLES_FAMILLE[famille]
+
+
+# ---------------------------------------------------------------------------
+# Chargement unique au démarrage
+# ---------------------------------------------------------------------------
+PIPELINE = joblib.load(MODELES / "pipeline.joblib")
+PORTRAITS = {p["groupe"]: p for p in json.loads((MODELES / "portraits.json").read_text(encoding="utf-8"))}
+FICHES = pd.read_parquet(DATA / "fiches_groupes.parquet")
+FICHES_CONNUES = {ligne.text.strip(): ligne for ligne in FICHES.itertuples()}
+
+# Projection 2D des fiches, pour le dessin seulement (le modèle n'en dépend pas).
+_points = PCA(n_components=2, random_state=42).fit_transform(
+    PIPELINE.named_steps["vecteur"].transform(FICHES)
+)
+POINTS = _points + np.random.default_rng(42).normal(0, 0.03, _points.shape)
+
+
+# ---------------------------------------------------------------------------
+# Onglet « Analyser un avis »
+# ---------------------------------------------------------------------------
+def obtenir_fiche(texte: str) -> tuple[dict, str]:
+    """Renvoie (fiche, origine). Lève gr.Error avec un message clair si le LLM est indisponible."""
+    connue = FICHES_CONNUES.get(texte)
+    if connue is not None:
+        fiche = {
+            "secteur": connue.secteur,
+            "aspects": list(connue.aspects),
+            "aspects_bruts": list(connue.aspects_bruts),
+            "ton": connue.ton,
+            "gravite": int(connue.gravite),
+        }
+        return fiche, "fiche pré-calculée à l'étape 6 (avis du jeu, aucun appel au LLM)"
+
+    # Import ici et non en haut : src/config.py refuse de se charger sans clé d'API.
+    try:
+        from openai import APIConnectionError, APIError, AuthenticationError, RateLimitError
+
+        from src.config import LLM_MODEL
+        from src.llm import extraire_fiche
+    except RuntimeError as erreur:
+        raise gr.Error(f"{erreur} Sans clé, utilisez le bouton « Avis du jeu au hasard ».")
+
+    try:
+        fiche = extraire_fiche(texte, mode="few_shot").model_dump()
+    except AuthenticationError:
+        raise gr.Error("Clé d'API refusée : vérifiez LLM_API_KEY dans le fichier .env.")
+    except RateLimitError:
+        raise gr.Error("Quota du LLM dépassé : réessayez dans quelques minutes.")
+    except APIConnectionError:
+        raise gr.Error("Impossible de joindre le LLM : vérifiez la connexion Internet.")
+    except APIError as erreur:
+        raise gr.Error(f"Erreur du fournisseur du LLM : {erreur}")
+    except RuntimeError:
+        raise gr.Error("Le LLM n'a pas produit de fiche valide pour ce texte.")
+    return fiche, f"extraite à l'instant par {LLM_MODEL}"
+
+
+def texte_fiche(fiche: dict, origine: str) -> str:
+    return "\n".join([
+        "### 1. Fiche structurée",
+        f"*{origine}*",
+        "",
+        f"- **Secteur** : {fiche['secteur']}",
+        f"- **Aspects** : {', '.join(libelle(a) for a in fiche['aspects'])}",
+        f"- **Mots de l'avis** : {', '.join(fiche['aspects_bruts'])}",
+        f"- **Ton** : {LIBELLES_TON[fiche['ton']]}",
+        f"- **Gravité** : {fiche['gravite']} / 5",
+    ])
+
+
+def texte_portrait(p: dict) -> str:
+    def parts(liste, traduire=lambda v: v):
+        return ", ".join(f"{traduire(x['valeur'])} {x['part']:.0%}" for x in liste)
+
+    lignes = [
+        f"**{p['nom']}** — {p['effectif']} avis",
+        "",
+        p["resume"],
+        "",
+        f"- **Aspects** : {parts(p['familles'], libelle)}",
+        f"- **Secteurs** : {parts(p['secteurs'])}",
+        f"- **Tons** : {parts(p['tons'], LIBELLES_TON.get)}",
+        f"- **Gravité moyenne** : {p['gravite_moyenne']} / 5 — **note moyenne** : {p['note_moyenne']} / 10",
+        "",
+        "**Avis représentatifs**",
+    ]
+    lignes += [f"> {e['texte']}\n" for e in p["exemples"]]
+    return "\n".join(lignes)
+
+
+def analyser(texte: str) -> tuple[str, str]:
+    texte = (texte or "").strip()
+    if not texte:
+        raise gr.Error("Saisissez d'abord un avis.")
+    fiche, origine = obtenir_fiche(texte)
+    groupe = int(PIPELINE.predict(pd.DataFrame([fiche]))[0])
+    return texte_fiche(fiche, origine), "### 2. Groupe prédit\n" + texte_portrait(PORTRAITS[groupe])
+
+
+def avis_au_hasard() -> str:
+    return FICHES["text"].sample(1).iloc[0]
+
+
+# ---------------------------------------------------------------------------
+# Onglet « Cartographie »
+# ---------------------------------------------------------------------------
+def carte(secteur: str):
+    choisis = np.ones(len(FICHES), bool) if secteur == TOUS else (FICHES["secteur"] == secteur).to_numpy()
+    figure, axe = plt.subplots(figsize=(9, 6))
+    axe.scatter(*POINTS[~choisis].T, s=10, color="lightgrey", alpha=0.4)
+    for numero, p in PORTRAITS.items():
+        masque = choisis & (FICHES["groupe"] == numero).to_numpy()
+        axe.scatter(*POINTS[masque].T, s=14, alpha=0.7, color=f"C{numero}",
+                    label=f"{p['nom']} ({masque.sum()})")
+    axe.set_title(f"Les avis en 2D (ACP) — {secteur}")
+    axe.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=2, fontsize=9, frameon=False)
+    axe.set_xticks([])
+    axe.set_yticks([])
+    figure.tight_layout()
+    plt.close(figure)  # Gradio affiche l'objet ; on évite d'accumuler les figures en mémoire
+    return figure
+
+
+# ---------------------------------------------------------------------------
+# Onglet « Expériences »
+# ---------------------------------------------------------------------------
+def tableau_extraction() -> pd.DataFrame:
+    return pd.read_csv(RESULTATS / "etape5_comparaison.csv", sep=";").astype(object).fillna("—").astype(str)
+
+
+def tableau_clustering() -> pd.DataFrame:
+    resultats = pd.read_csv(RESULTATS / "etape7_comparaison.csv", sep=";")
+    return resultats[resultats["k"] == 6].drop(columns=["k", "inertie"])
+
+
+# ---------------------------------------------------------------------------
+# Interface
+# ---------------------------------------------------------------------------
+with gr.Blocks(title="Cartographie des mécontentements") as demo:
+    gr.Markdown("# Cartographie des mécontentements")
+
+    with gr.Tab("Analyser un avis"):
+        saisie = gr.Textbox(label="Avis client", lines=4,
+                            placeholder="Ex. : Ma box coupe sans arrêt et le service client ne répond pas.")
+        with gr.Row():
+            bouton = gr.Button("Analyser", variant="primary")
+            hasard = gr.Button("Avis du jeu au hasard")
+        with gr.Row():
+            sortie_fiche = gr.Markdown()
+            sortie_groupe = gr.Markdown()
+        bouton.click(analyser, saisie, [sortie_fiche, sortie_groupe])
+        hasard.click(avis_au_hasard, None, saisie)
+
+    with gr.Tab("Cartographie"):
+        filtre = gr.Dropdown([TOUS] + sorted(FICHES["secteur"].unique()), value=TOUS, label="Secteur")
+        graphique = gr.Plot()
+        filtre.change(carte, filtre, graphique)
+        demo.load(carte, filtre, graphique)
+        for p in PORTRAITS.values():
+            with gr.Accordion(f"{p['nom']} ({p['effectif']} avis)", open=False):
+                gr.Markdown(texte_portrait(p))
+
+    with gr.Tab("Expériences"):
+        gr.Markdown("## Extraction : zero-shot, few-shot, regex (50 avis annotés)")
+        gr.Dataframe(tableau_extraction())
+        gr.Image(str(RESULTATS / "etape5_comparaison.png"), show_label=False)
+        gr.Markdown(
+            "## Clustering : variantes à 6 groupes\n"
+            "Retenu : K-Means, sans secteur, aspects seuls. La silhouette n'est pas comparable "
+            "entre des variantes qui n'ont pas les mêmes colonnes."
+        )
+        gr.Dataframe(tableau_clustering())
+        gr.Image(str(RESULTATS / "etape7_choix_k.png"), show_label=False)
+
+
+if __name__ == "__main__":
+    demo.launch()
