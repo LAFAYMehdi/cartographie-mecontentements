@@ -64,7 +64,17 @@ Ouvrez le fichier dans Excel (double-clic). Enregistrez avec **Ctrl+S**, puis r�
 
 Les espaces autour des `;` sont tolérés. Écrivez les valeurs sans accent ni majuscule quand la liste n'en a pas (`en_colere`, pas `En colère`). Le script de vérification signale toute valeur hors liste.
 
-**Secteurs (25)** : alimentaire, application mobile, assurance, banque, culture, e-commerce, hôtel, immobilier, livraison, location de voiture, logiciel/SaaS, loisirs, mode, restaurant, retail, réparation, santé, service public, transport, télécom, voyage/agence, éducation/formation, électroménager, énergie, événement.
+## Les 25 secteurs
+
+Écrivez le secteur exactement comme dans ce tableau : accents, minuscules, `/` et espaces compris. Ce sont les secteurs écrits entre parenthèses dans les avis du jeu, repris de `src/schema.py`.
+
+| | | | | |
+|---|---|---|---|---|
+| alimentaire | application mobile | assurance | banque | culture |
+| e-commerce | hôtel | immobilier | livraison | location de voiture |
+| logiciel/SaaS | loisirs | mode | restaurant | retail |
+| réparation | santé | service public | transport | télécom |
+| voyage/agence | éducation/formation | électroménager | énergie | événement |
 
 ## Les 12 familles d'aspects
 
