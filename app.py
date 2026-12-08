@@ -61,9 +61,8 @@ FICHES = pd.read_parquet(DATA / "fiches_groupes.parquet")
 FICHES_CONNUES = {ligne.text.strip(): ligne for ligne in FICHES.itertuples()}
 
 # Projection 2D des fiches, pour le dessin seulement (le modèle n'en dépend pas).
-_points = PCA(n_components=2, random_state=42).fit_transform(
-    PIPELINE.named_steps["vecteur"].transform(FICHES)
-)
+ACP = PCA(n_components=2, random_state=42)
+_points = ACP.fit_transform(PIPELINE.named_steps["vecteur"].transform(FICHES))
 POINTS = _points + np.random.default_rng(42).normal(0, 0.03, _points.shape)
 
 
@@ -140,13 +139,43 @@ def texte_portrait(p: dict) -> str:
     return "\n".join(lignes)
 
 
-def analyser(texte: str) -> tuple[str, str]:
+# Un avis « hésite » si son centre le plus proche n'est pas nettement plus près que le
+# suivant : rapport des distances d'au moins 0,85, soit environ 1 avis du jeu sur 4.
+SEUIL_HESITATION = 0.85
+
+
+def hesitation(vecteur: np.ndarray, groupe: int) -> str:
+    """Message à afficher quand l'avis est presque aussi proche d'un deuxième groupe."""
+    distances = PIPELINE.named_steps["modele"].transform(vecteur)[0]
+    second = int(np.argsort(distances)[1])
+    if distances[groupe] < SEUIL_HESITATION * distances[second]:
+        return ""
+    return (f"> ⚠️ **Le modèle hésite** : cet avis est presque aussi proche du groupe "
+            f"**{PORTRAITS[second]['nom']}**.\n\n")
+
+
+def situer(vecteur: np.ndarray):
+    """Le nuage des 1 000 avis, avec une étoile à la place de l'avis analysé."""
+    figure = carte(TOUS)
+    axe = figure.axes[0]
+    x, y = ACP.transform(vecteur)[0]
+    axe.scatter(x, y, marker="*", s=550, color="gold", edgecolor="black", linewidth=1.2, zorder=5)
+    axe.annotate("Vous êtes ici", (x, y), xytext=(0, 16), textcoords="offset points", ha="center",
+                 fontsize=11, fontweight="bold", zorder=6,
+                 bbox={"boxstyle": "round", "facecolor": "white", "edgecolor": "black"})
+    axe.set_title("Où se place cet avis parmi les 1 000 autres ?")
+    return figure
+
+
+def analyser(texte: str):
     texte = (texte or "").strip()
     if not texte:
         raise gr.Error("Saisissez d'abord un avis.")
     fiche, origine = obtenir_fiche(texte)
-    groupe = int(PIPELINE.predict(pd.DataFrame([fiche]))[0])
-    return texte_fiche(fiche, origine), "### 2. Groupe prédit\n" + texte_portrait(PORTRAITS[groupe])
+    vecteur = PIPELINE.named_steps["vecteur"].transform(pd.DataFrame([fiche]))
+    groupe = int(PIPELINE.named_steps["modele"].predict(vecteur)[0])
+    portrait = "### 2. Groupe prédit\n" + hesitation(vecteur, groupe) + texte_portrait(PORTRAITS[groupe])
+    return texte_fiche(fiche, origine), portrait, gr.Plot(situer(vecteur), visible=True)
 
 
 def avis_au_hasard() -> str:
@@ -240,9 +269,13 @@ with gr.Blocks(title="Cartographie des mécontentements") as demo:
             bouton = gr.Button("Analyser", variant="primary")
             hasard = gr.Button("Avis du jeu au hasard")
         with gr.Row():
-            sortie_fiche = gr.Markdown()
-            sortie_groupe = gr.Markdown()
-        bouton.click(analyser, saisie, [sortie_fiche, sortie_groupe])
+            with gr.Column(scale=1, min_width=360):
+                sortie_fiche = gr.Markdown()
+                # Sous la fiche, pour être visible sans faire défiler tout le portrait.
+                sortie_position = gr.Plot(show_label=False, visible=False)
+            with gr.Column(scale=1, min_width=360):
+                sortie_groupe = gr.Markdown()
+        bouton.click(analyser, saisie, [sortie_fiche, sortie_groupe, sortie_position])
         hasard.click(avis_au_hasard, None, saisie)
 
     with gr.Tab("Cartographie"):
