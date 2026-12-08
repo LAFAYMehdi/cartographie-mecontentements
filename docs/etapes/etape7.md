@@ -66,7 +66,18 @@ On regroupe donc sur les **aspects seuls**. Le ton et la gravité serviront à *
 | **K-Means** | **0,18** | **0,46** | 120 |
 | CAH (Ward) | 0,13 | 0,31 | 68 |
 
-K-Means est meilleur sur les deux mesures, avec des groupes plus équilibrés. Il sait aussi ranger directement un nouvel avis, ce dont l'application a besoin.
+K-Means est meilleur sur les deux mesures calculées sur tous les avis, avec des groupes plus équilibrés. Il sait aussi ranger directement un nouvel avis, ce dont l'application a besoin.
+
+### Sur des avis tenus à part
+
+Le sujet demande une mesure sur des données qui n'ont pas servi à l'entraînement. Pour chacun des 10 découpages, on apprend sur 80 % des avis, on range les 20 % restants et on calcule la silhouette de ces 20 % (colonne `silhouette_tenue`).
+
+| k = 6, aspects seuls, sans secteur | Silhouette, tous les avis | Silhouette, avis tenus à part |
+|---|---|---|
+| K-Means | 0,18 | 0,17 |
+| CAH | 0,13 | 0,16 |
+
+Pour K-Means les deux valeurs sont proches. Sur les avis tenus à part, la CAH est presque au même niveau en silhouette : l'avantage de K-Means vient surtout de la **stabilité** (0,46 contre 0,31) et du fait qu'il sait ranger un nouvel avis.
 
 ### 3. Sans ou avec le secteur (K-Means, aspects seuls, k = 6)
 
@@ -130,7 +141,7 @@ Sans `--k`, le script refait la comparaison sans toucher au modèle. Si une autr
 
 - **Question** : quelles variables, quel algorithme, combien de groupes ?
 - **Le piège évité** : avec le ton, silhouette et stabilité sont excellentes, mais les groupes sont exactement les tons (NMI 1,00).
-- **K-Means bat la CAH** sur la silhouette et la stabilité, et sait ranger un nouvel avis.
+- **K-Means plutôt que la CAH** : plus stable, et il sait ranger un nouvel avis.
 - **Sans secteur**, pour trouver des problèmes communs à plusieurs secteurs.
 - **k = 6** : maximum de stabilité ; pas de coude net, il faut le dire.
 - **Modèle entraîné hors de l'application** puis sauvegardé avec `joblib.dump`.

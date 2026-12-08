@@ -16,7 +16,7 @@ from pathlib import Path
 from openai import OpenAI, RateLimitError
 from pydantic import ValidationError
 
-from src.config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+from src.config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL, exiger_cle
 from src.schema import ECHELLE_GRAVITE, FAMILLES, Fiche
 
 # Nombre maximal d'appels pour un même avis. Au-delà, on abandonne plutôt que
@@ -25,7 +25,9 @@ NB_TENTATIVES = 3
 
 # max_retries : le SDK réessaie tout seul (avec une attente croissante) en cas
 # d'erreur réseau ou de limite de débit (HTTP 429), fréquente avec les offres gratuites.
-client = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, max_retries=5)
+# La bibliothèque refuse une clé vide dès la création du client : on met une valeur
+# factice, jamais envoyée puisque exiger_cle() arrête tout avant le premier appel.
+client = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY or "absente", max_retries=5)
 
 CHEMIN_EXEMPLES = Path(__file__).resolve().parent.parent / "data" / "few_shot.json"
 EXEMPLES = json.loads(CHEMIN_EXEMPLES.read_text(encoding="utf-8"))
@@ -94,6 +96,7 @@ def extraire_fiche(texte: str, mode: str = "zero_shot", journal: dict | None = N
     if mode not in ("zero_shot", "few_shot"):
         raise ValueError(f"mode inconnu : {mode!r} (attendu : 'zero_shot' ou 'few_shot')")
 
+    exiger_cle()
     messages = construire_messages(texte, mode)
     if journal is None:
         journal = {}  # personne ne lira ces chiffres, mais le code reste le même
