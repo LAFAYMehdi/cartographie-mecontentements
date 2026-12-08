@@ -77,18 +77,26 @@ def construire_messages(texte: str, mode: str) -> list[dict]:
     return messages
 
 
-def extraire_fiche(texte: str, mode: str = "zero_shot") -> Fiche:
+def extraire_fiche(texte: str, mode: str = "zero_shot", journal: dict | None = None) -> Fiche:
     """Envoie un avis au LLM et renvoie la fiche validée.
 
     Si la réponse n'est pas un JSON valide ou ne respecte pas le schéma
     (secteur inventé, gravité 7…), on renvoie au LLM sa réponse et le message
     d'erreur de Pydantic, puis on redemande, jusqu'à NB_TENTATIVES appels.
     Lève une RuntimeError si aucune tentative ne réussit.
+
+    `journal` (facultatif, utilisé par l'évaluation de l'étape 5) : si on passe
+    un dictionnaire, la fonction y écrit le nombre d'appels faits (« tentatives »)
+    et les jetons consommés (« jetons_entree », « jetons_sortie »), cumulés sur
+    toutes les tentatives, car chaque nouvel essai est payé aussi.
     """
     if mode not in ("zero_shot", "few_shot"):
         raise ValueError(f"mode inconnu : {mode!r} (attendu : 'zero_shot' ou 'few_shot')")
 
     messages = construire_messages(texte, mode)
+    if journal is None:
+        journal = {}  # personne ne lira ces chiffres, mais le code reste le même
+    journal.update(tentatives=0, jetons_entree=0, jetons_sortie=0)
     for tentative in range(1, NB_TENTATIVES + 1):
         reponse = client.chat.completions.create(
             model=LLM_MODEL,
@@ -109,6 +117,11 @@ def extraire_fiche(texte: str, mode: str = "zero_shot") -> Fiche:
                 "json_schema": {"name": "Fiche", "schema": Fiche.model_json_schema(), "strict": True},
             },
         )
+        journal["tentatives"] = tentative
+        # `usage` : jetons comptés par le fournisseur (absent chez certains, d'où le test).
+        if reponse.usage is not None:
+            journal["jetons_entree"] += reponse.usage.prompt_tokens
+            journal["jetons_sortie"] += reponse.usage.completion_tokens
         contenu = reponse.choices[0].message.content
         try:
             return Fiche.model_validate_json(contenu)

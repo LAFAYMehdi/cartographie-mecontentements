@@ -102,7 +102,7 @@ results/                # tableaux et figures des expériences
 
 **Objectif :** choisir la configuration d'extraction sur une base mesurée.
 
-- `scripts/03_eval_extraction.py` compare au moins :
+- `scripts/04_eval_extraction.py` compare au moins :
   - zero-shot vs few-shot (expérience principale) ;
   - en option : Groq vs Ollama, ou LLM vs regex pour le secteur (base de référence).
 - Métriques :
