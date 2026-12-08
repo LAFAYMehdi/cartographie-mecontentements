@@ -1,0 +1,125 @@
+Lignes en double dans les jsonl (avis extraits deux fois) : 7
+Fiches valides : 1000 ; échecs : 0
+Temps d'appel cumulé : 13.9 min (moyenne 0.84 s par avis, pauses non comprises)
+Jetons : 2,145,306 en entrée, 70,442 en sortie (moyenne 2,145 en entrée par avis)
+Avis ayant demandé plus d'une tentative : 0
+
+Secteurs :
+secteur
+logiciel/SaaS          53
+transport              49
+hôtel                  46
+banque                 45
+alimentaire            44
+mode                   43
+électroménager         43
+location de voiture    42
+télécom                41
+service public         41
+immobilier             41
+réparation             41
+retail                 40
+restaurant             40
+événement              39
+santé                  38
+culture                38
+éducation/formation    36
+assurance              36
+loisirs                36
+application mobile     36
+livraison              36
+voyage/agence          33
+énergie                32
+e-commerce             31
+
+Familles d'aspects (une fiche en a 1 à 4) :
+aspects
+communication_information    394
+delai_disponibilite          369
+qualite_prestation           323
+service_client               319
+prix_facturation             291
+demarches_contrat            236
+personnel_accueil            231
+qualite_produit              213
+fiabilite_technique          206
+confort_equipement           188
+securite                      51
+proprete_hygiene              39
+
+Tons :
+ton
+en_colere    354
+decu         256
+mitige       200
+agace        190
+
+Gravités :
+gravite
+5    350
+3    261
+2    201
+4    188
+1      0
+
+Gravité moyenne par note de l'avis :
+        count  mean
+rating             
+1         201  4.86
+2         200  4.88
+3         200  3.38
+4         199  3.31
+5         200  2.00
+Corrélation de Spearman note / gravité : -0.90
+
+Tableau croisé note (lignes) x gravité (colonnes) :
+gravite  1    2    3   4    5
+rating                       
+1        0    0    0  28  173
+2        0    0    0  25  175
+3        0    1  121  78    0
+4        0    0  140  57    2
+5        0  200    0   0    0
+
+Secteur LLM = secteur regex sur les 796 avis avec parenthèses : 100.0%
+
+Avis annotés retrouvés : 50/50 ; fiches identiques à l'étape 5 : 45
+Écarts par champ :
+champ
+gravite    3
+ton        2
+aspects    2
+
+À relire :
+
+[14934] note 4 : Beaucoup de soucis pour ce service (télécom). réseau mal géré ; box décevant ; facture décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. On se sent abandonné dès qu’un problème survient. La communication est confuse et les délais ne sont pas tenus. Difficile de recommander en l’état.
+  -> télécom | fiabilite_technique;prix_facturation;communication_information;service_client | réseau;box;facture;communication;délais | agace | gravité 4
+
+[12679] note 4 : Beaucoup de soucis. bruit problématique ; mode d'emploi mal géré ; consommation problématique. Je ne recommande pas.
+  -> électroménager | confort_equipement;communication_information;qualite_produit | bruit;mode d'emploi;consommation | agace | gravité 3
+
+[4112] note 3 : Décevant pour ce service (service public). horaires décevant ; accueil décevant ; clarté des démarches mal géré ; délais mal géré. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Je ne recommande pas.
+  -> service public | delai_disponibilite;personnel_accueil;demarches_contrat;communication_information | horaires;accueil;clarté des démarches;délais | decu | gravité 3
+
+[8069] note 3 : Beaucoup de soucis pour ce service (restaurant). desserts mal géré ; carte des vins décevant ; ambiance problématique. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état.
+  -> restaurant | qualite_produit;communication_information;confort_equipement | desserts;carte des vins;ambiance | agace | gravité 3
+
+[9866] note 4 : Assez mauvais pour ce service (e-commerce). délais mal géré ; qualité problématique ; prix décevant ; service décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. On se sent abandonné dès qu’un problème survient. La communication est confuse et les délais ne sont pas tenus. Difficile de recommander en l’état.
+  -> e-commerce | delai_disponibilite;qualite_produit;prix_facturation;service_client | délais;qualité;prix;service | decu | gravité 4
+
+[14580] note 2 : Franchement nul. frais problématique ; assistance problématique ; virement mal géré ; conseiller problématique. Plus jamais.
+  -> banque | prix_facturation;service_client;demarches_contrat;personnel_accueil | frais;assistance;virement;conseiller | en_colere | gravité 5
+
+[380] note 4 : Décevant pour ce service (location de voiture). assurance mal géré ; état du véhicule problématique ; accueil problématique ; caution mal géré. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état.
+  -> location de voiture | demarches_contrat;qualite_produit;personnel_accueil;prix_facturation | assurance;état du véhicule;accueil;caution | decu | gravité 4
+
+[3113] note 2 : Très déçu. garantie décevant ; devis mal géré ; diagnostic problématique. Je déconseille fortement.
+  -> réparation | demarches_contrat;prix_facturation;qualite_prestation | garantie;devis;diagnostic | decu | gravité 4
+
+[4227] note 2 : Service déplorable pour ce service (retail). conseil décevant ; encaissement problématique ; stock problématique ; accueil mal géré. Multiples erreurs, aucun suivi et aucune solution proposée malgré plusieurs relances. Je déconseille fortement.
+  -> retail | personnel_accueil;prix_facturation;delai_disponibilite;service_client | conseil;encaissement;stock;accueil | en_colere | gravité 5
+
+[10456] note 4 : Expérience compliquée pour ce service (transport). information décevant ; ponctualité décevant ; confort décevant ; bagages décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Je ne recommande pas.
+  -> transport | communication_information;delai_disponibilite;confort_equipement;qualite_prestation | information;ponctualité;confort;bagages | decu | gravité 3
+
+Écrit : results/etape6_distributions.png, results/etape6_gravite_par_note.png, results/etape6_ecarts_etape5.csv, results/etape6_relecture.csv

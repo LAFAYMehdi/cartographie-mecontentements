@@ -10,9 +10,10 @@ compatible OpenAI : changer de fournisseur revient à changer LLM_BASE_URL et
 LLM_MODEL dans le fichier .env, sans toucher au code.
 """
 import json
+import time
 from pathlib import Path
 
-from openai import OpenAI
+from openai import OpenAI, RateLimitError
 from pydantic import ValidationError
 
 from src.config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
@@ -134,3 +135,51 @@ def extraire_fiche(texte: str, mode: str = "zero_shot", journal: dict | None = N
                 {"role": "user", "content": f"Ta réponse ne respecte pas le schéma :\n{erreur}\nRenvoie le JSON corrigé."},
             ]
     raise RuntimeError(f"Aucune fiche valide après {NB_TENTATIVES} tentatives pour l'avis : {texte[:80]}…")
+
+
+# ---------------------------------------------------------------------------
+# Appel « robuste » : quotas et chronométrage (écrit à l'étape 5, partagé avec l'étape 6)
+# ---------------------------------------------------------------------------
+
+# Pause entre deux appels. 1,5 s à l'étape 5 par prudence ; mise à 0 pendant l'étape 6 :
+# notre offre Mistral payante accepte ce débit, et une erreur 429 éventuelle reste
+# gérée plus bas (attente puis nouvel essai), donc la pause n'est pas indispensable.
+PAUSE_ENTRE_APPELS_S = 0
+# Le SDK openai réessaie déjà seul sur une erreur 429 (max_retries=5, voir `client` plus haut),
+# mais avec des attentes courtes. Si le quota reste dépassé, on attend plus longtemps ici.
+ATTENTE_APRES_429_S = 30
+NB_ESSAIS_APRES_429 = 3
+
+
+class QuotaDepasse(Exception):
+    """Le quota reste dépassé malgré les attentes : ce n'est pas un échec du modèle.
+
+    Exception à part (et non RuntimeError) pour que l'extraction en lot puisse la
+    distinguer d'une fiche invalide : on ne note pas l'avis comme raté, on attend.
+    """
+
+
+def appeler_llm(texte: str, mode: str) -> dict:
+    """Extrait une fiche et renvoie tout ce qu'on veut mesurer : fiche, durée, tentatives, jetons.
+
+    Une erreur 429 (quota dépassé) n'est pas une erreur du modèle : on attend et on
+    recommence. Un échec de validation après 3 tentatives (RuntimeError levée par extraire_fiche),
+    lui, est une vraie erreur du modèle : on l'enregistre avec fiche = None.
+    """
+    for essai in range(1, NB_ESSAIS_APRES_429 + 1):
+        journal = {}
+        debut = time.perf_counter()
+        try:
+            fiche = extraire_fiche(texte, mode=mode, journal=journal).model_dump()
+            erreur = None
+        except RateLimitError:
+            print(f"  Quota dépassé (429), attente de {ATTENTE_APRES_429_S} s (essai {essai}/{NB_ESSAIS_APRES_429})")
+            time.sleep(ATTENTE_APRES_429_S)
+            continue
+        except RuntimeError as exception:
+            fiche, erreur = None, str(exception)
+        # Durée de l'appel complet, nouvelles tentatives comprises : c'est ce que
+        # coûte vraiment chaque avis lors de l'extraction en lot de l'étape 6.
+        duree = time.perf_counter() - debut
+        return {"fiche": fiche, "erreur": erreur, "duree_s": round(duree, 3), **journal}
+    raise QuotaDepasse("Quota toujours dépassé : relancer le script plus tard (le cache garde ce qui est fait).")
