@@ -1,0 +1,518 @@
+[
+  {
+    "groupe": 0,
+    "nom": "Prix et facturation",
+    "resume": "Le client conteste ce qu'il paie, souvent avec un service client qui ne suit pas.",
+    "effectif": 191,
+    "familles": [
+      {
+        "valeur": "prix_facturation",
+        "part": 0.969
+      },
+      {
+        "valeur": "service_client",
+        "part": 0.576
+      },
+      {
+        "valeur": "fiabilite_technique",
+        "part": 0.257
+      },
+      {
+        "valeur": "demarches_contrat",
+        "part": 0.236
+      }
+    ],
+    "secteurs": [
+      {
+        "valeur": "banque",
+        "part": 0.162
+      },
+      {
+        "valeur": "énergie",
+        "part": 0.131
+      },
+      {
+        "valeur": "logiciel/SaaS",
+        "part": 0.131
+      },
+      {
+        "valeur": "e-commerce",
+        "part": 0.11
+      },
+      {
+        "valeur": "retail",
+        "part": 0.094
+      }
+    ],
+    "tons": [
+      {
+        "valeur": "en_colere",
+        "part": 0.309
+      },
+      {
+        "valeur": "decu",
+        "part": 0.298
+      },
+      {
+        "valeur": "mitige",
+        "part": 0.22
+      },
+      {
+        "valeur": "agace",
+        "part": 0.173
+      }
+    ],
+    "gravite_moyenne": 3.6,
+    "note_moyenne": 3.17,
+    "exemples": [
+      {
+        "id_source": 311,
+        "secteur": "énergie",
+        "note": 4,
+        "texte": "Beaucoup de soucis pour ce service (énergie). facturation problématique ; service client mal géré. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état."
+      },
+      {
+        "id_source": 2891,
+        "secteur": "e-commerce",
+        "note": 3,
+        "texte": "Décevant pour ce service (e-commerce). prix mal géré ; service mal géré ; support décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Je ne recommande pas."
+      },
+      {
+        "id_source": 9979,
+        "secteur": "assurance",
+        "note": 4,
+        "texte": "Expérience compliquée pour ce service (assurance). prix mal géré ; support décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état."
+      }
+    ]
+  },
+  {
+    "groupe": 1,
+    "nom": "Prestation et confort décevants",
+    "resume": "Le travail rendu est jugé insuffisant, parfois avec des lieux ou du matériel inconfortables.",
+    "effectif": 174,
+    "familles": [
+      {
+        "valeur": "qualite_prestation",
+        "part": 0.828
+      },
+      {
+        "valeur": "confort_equipement",
+        "part": 0.477
+      },
+      {
+        "valeur": "communication_information",
+        "part": 0.328
+      },
+      {
+        "valeur": "personnel_accueil",
+        "part": 0.293
+      }
+    ],
+    "secteurs": [
+      {
+        "valeur": "hôtel",
+        "part": 0.224
+      },
+      {
+        "valeur": "événement",
+        "part": 0.172
+      },
+      {
+        "valeur": "culture",
+        "part": 0.132
+      },
+      {
+        "valeur": "voyage/agence",
+        "part": 0.109
+      },
+      {
+        "valeur": "santé",
+        "part": 0.063
+      }
+    ],
+    "tons": [
+      {
+        "valeur": "en_colere",
+        "part": 0.362
+      },
+      {
+        "valeur": "decu",
+        "part": 0.23
+      },
+      {
+        "valeur": "mitige",
+        "part": 0.207
+      },
+      {
+        "valeur": "agace",
+        "part": 0.201
+      }
+    ],
+    "gravite_moyenne": 3.59,
+    "note_moyenne": 2.98,
+    "exemples": [
+      {
+        "id_source": 2911,
+        "secteur": "éducation/formation",
+        "note": 5,
+        "texte": "Bien mais perfectible. contenu correct mais peut s’améliorer ; pédagogie correct mais pas parfait. Je reste partagé."
+      },
+      {
+        "id_source": 406,
+        "secteur": "transport",
+        "note": 4,
+        "texte": "Expérience compliquée pour ce service (transport). confort décevant ; bagages décevant. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état."
+      },
+      {
+        "id_source": 1574,
+        "secteur": "hôtel",
+        "note": 3,
+        "texte": "Beaucoup de soucis pour ce service (hôtel). petit-déjeuner problématique ; emplacement mal géré. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Difficile de recommander en l’état."
+      }
+    ]
+  },
+  {
+    "groupe": 2,
+    "nom": "Attente sans information",
+    "resume": "Délais ou indisponibilité, et le client ne sait pas où en est sa demande.",
+    "effectif": 200,
+    "familles": [
+      {
+        "valeur": "delai_disponibilite",
+        "part": 0.885
+      },
+      {
+        "valeur": "communication_information",
+        "part": 0.75
+      },
+      {
+        "valeur": "personnel_accueil",
+        "part": 0.43
+      },
+      {
+        "valeur": "demarches_contrat",
+        "part": 0.29
+      }
+    ],
+    "secteurs": [
+      {
+        "valeur": "service public",
+        "part": 0.205
+      },
+      {
+        "valeur": "livraison",
+        "part": 0.135
+      },
+      {
+        "valeur": "transport",
+        "part": 0.11
+      },
+      {
+        "valeur": "retail",
+        "part": 0.09
+      },
+      {
+        "valeur": "culture",
+        "part": 0.07
+      }
+    ],
+    "tons": [
+      {
+        "valeur": "en_colere",
+        "part": 0.355
+      },
+      {
+        "valeur": "decu",
+        "part": 0.25
+      },
+      {
+        "valeur": "agace",
+        "part": 0.23
+      },
+      {
+        "valeur": "mitige",
+        "part": 0.165
+      }
+    ],
+    "gravite_moyenne": 3.81,
+    "note_moyenne": 2.91,
+    "exemples": [
+      {
+        "id_source": 554,
+        "secteur": "livraison",
+        "note": 5,
+        "texte": "Peut mieux faire pour ce service (livraison). créneau correct mais peut s’améliorer ; délais correct mais peut s’améliorer. Il y a du bon et du moins bon, l’ensemble reste acceptable si on n’est pas trop exigeant. Le processus manque de clarté par moments. Avec quelques ajustements, l’expérience pourrait être bien meilleure. Peut convenir selon les attentes."
+      },
+      {
+        "id_source": 2599,
+        "secteur": "transport",
+        "note": 2,
+        "texte": "Catastrophique pour ce service (transport). ponctualité problématique ; information problématique. Multiples erreurs, aucun suivi et aucune solution proposée malgré plusieurs relances. À éviter absolument."
+      },
+      {
+        "id_source": 7911,
+        "secteur": "service public",
+        "note": 3,
+        "texte": "Beaucoup de soucis pour ce service (service public). horaires problématique ; clarté des démarches problématique. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Je ne recommande pas."
+      }
+    ]
+  },
+  {
+    "groupe": 3,
+    "nom": "Pannes techniques",
+    "resume": "Application, réseau ou plateforme qui ne fonctionne pas, avec une aide jugée faible.",
+    "effectif": 155,
+    "familles": [
+      {
+        "valeur": "fiabilite_technique",
+        "part": 0.987
+      },
+      {
+        "valeur": "communication_information",
+        "part": 0.561
+      },
+      {
+        "valeur": "service_client",
+        "part": 0.555
+      },
+      {
+        "valeur": "confort_equipement",
+        "part": 0.226
+      }
+    ],
+    "secteurs": [
+      {
+        "valeur": "application mobile",
+        "part": 0.226
+      },
+      {
+        "valeur": "électroménager",
+        "part": 0.219
+      },
+      {
+        "valeur": "télécom",
+        "part": 0.161
+      },
+      {
+        "valeur": "logiciel/SaaS",
+        "part": 0.155
+      },
+      {
+        "valeur": "éducation/formation",
+        "part": 0.142
+      }
+    ],
+    "tons": [
+      {
+        "valeur": "en_colere",
+        "part": 0.329
+      },
+      {
+        "valeur": "decu",
+        "part": 0.258
+      },
+      {
+        "valeur": "mitige",
+        "part": 0.232
+      },
+      {
+        "valeur": "agace",
+        "part": 0.181
+      }
+    ],
+    "gravite_moyenne": 3.64,
+    "note_moyenne": 3.07,
+    "exemples": [
+      {
+        "id_source": 916,
+        "secteur": "application mobile",
+        "note": 4,
+        "texte": "Expérience compliquée pour ce service (application mobile). publicités problématique ; performances décevant ; ergonomie problématique. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. À corriger rapidement."
+      },
+      {
+        "id_source": 2555,
+        "secteur": "logiciel/SaaS",
+        "note": 3,
+        "texte": "Expérience compliquée pour ce service (logiciel/SaaS). stabilité décevant ; interface mal géré ; intégrations mal géré ; support problématique. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Je ne recommande pas."
+      },
+      {
+        "id_source": 12562,
+        "secteur": "télécom",
+        "note": 2,
+        "texte": "Grosse déception pour ce service (télécom). débit mal géré ; réseau mal géré. Multiples erreurs, aucun suivi et aucune solution proposée malgré plusieurs relances. On se sent abandonné dès qu’un problème survient. La communication est confuse et les délais ne sont pas tenus. Plus jamais."
+      }
+    ]
+  },
+  {
+    "groupe": 4,
+    "nom": "Produit de mauvaise qualité",
+    "resume": "Le bien acheté ou consommé ne convient pas.",
+    "effectif": 160,
+    "familles": [
+      {
+        "valeur": "qualite_produit",
+        "part": 0.988
+      },
+      {
+        "valeur": "demarches_contrat",
+        "part": 0.338
+      },
+      {
+        "valeur": "personnel_accueil",
+        "part": 0.281
+      },
+      {
+        "valeur": "communication_information",
+        "part": 0.206
+      }
+    ],
+    "secteurs": [
+      {
+        "valeur": "alimentaire",
+        "part": 0.237
+      },
+      {
+        "valeur": "mode",
+        "part": 0.212
+      },
+      {
+        "valeur": "location de voiture",
+        "part": 0.206
+      },
+      {
+        "valeur": "restaurant",
+        "part": 0.194
+      },
+      {
+        "valeur": "livraison",
+        "part": 0.05
+      }
+    ],
+    "tons": [
+      {
+        "valeur": "en_colere",
+        "part": 0.4
+      },
+      {
+        "valeur": "decu",
+        "part": 0.225
+      },
+      {
+        "valeur": "mitige",
+        "part": 0.212
+      },
+      {
+        "valeur": "agace",
+        "part": 0.163
+      }
+    ],
+    "gravite_moyenne": 3.67,
+    "note_moyenne": 2.92,
+    "exemples": [
+      {
+        "id_source": 433,
+        "secteur": "alimentaire",
+        "note": 5,
+        "texte": "Quelques points à revoir pour ce service (alimentaire). origine correct mais peut s’améliorer ; fraîcheur correct mais pas parfait ; dates correct mais peut s’améliorer ; emballage correct mais peut s’améliorer. Il y a du bon et du moins bon, l’ensemble reste acceptable si on n’est pas trop exigeant. Peut convenir selon les attentes."
+      },
+      {
+        "id_source": 764,
+        "secteur": "restaurant",
+        "note": 4,
+        "texte": "Expérience compliquée. carte des vins problématique ; desserts décevant ; plats problématique. À corriger rapidement."
+      },
+      {
+        "id_source": 2598,
+        "secteur": "mode",
+        "note": 1,
+        "texte": "Très déçu. taille mal géré ; matières décevant. Plus jamais."
+      }
+    ]
+  },
+  {
+    "groupe": 5,
+    "nom": "Prestation tardive et mal faite",
+    "resume": "Le client attend, puis le travail rendu ne le satisfait pas.",
+    "effectif": 120,
+    "familles": [
+      {
+        "valeur": "delai_disponibilite",
+        "part": 1.0
+      },
+      {
+        "valeur": "qualite_prestation",
+        "part": 1.0
+      },
+      {
+        "valeur": "communication_information",
+        "part": 0.317
+      },
+      {
+        "valeur": "demarches_contrat",
+        "part": 0.317
+      }
+    ],
+    "secteurs": [
+      {
+        "valeur": "réparation",
+        "part": 0.192
+      },
+      {
+        "valeur": "loisirs",
+        "part": 0.167
+      },
+      {
+        "valeur": "santé",
+        "part": 0.142
+      },
+      {
+        "valeur": "immobilier",
+        "part": 0.125
+      },
+      {
+        "valeur": "voyage/agence",
+        "part": 0.075
+      }
+    ],
+    "tons": [
+      {
+        "valeur": "en_colere",
+        "part": 0.383
+      },
+      {
+        "valeur": "decu",
+        "part": 0.275
+      },
+      {
+        "valeur": "agace",
+        "part": 0.183
+      },
+      {
+        "valeur": "mitige",
+        "part": 0.158
+      }
+    ],
+    "gravite_moyenne": 3.84,
+    "note_moyenne": 2.9,
+    "exemples": [
+      {
+        "id_source": 496,
+        "secteur": "santé",
+        "note": 1,
+        "texte": "Service déplorable pour ce service (santé). diagnostic mal géré ; attente décevant. Multiples erreurs, aucun suivi et aucune solution proposée malgré plusieurs relances. Plus jamais."
+      },
+      {
+        "id_source": 1713,
+        "secteur": "transport",
+        "note": 4,
+        "texte": "Beaucoup de soucis pour ce service (transport). bagages mal géré ; ponctualité mal géré. Manque de rigueur et de suivi ; difficile d’avoir une réponse rapide. Je ne recommande pas."
+      },
+      {
+        "id_source": 4239,
+        "secteur": "loisirs",
+        "note": 5,
+        "texte": "Moyen pour ce service (loisirs). animation correct mais pas parfait ; file d'attente correct mais pas parfait. Il y a du bon et du moins bon, l’ensemble reste acceptable si on n’est pas trop exigeant. Peut convenir selon les attentes."
+      }
+    ]
+  }
+]
