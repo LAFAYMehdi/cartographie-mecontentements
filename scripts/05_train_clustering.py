@@ -58,13 +58,14 @@ def affecter(modele, x_appris: np.ndarray, x_nouveau: np.ndarray) -> np.ndarray:
     return distances.argmin(axis=1)
 
 
-def stabilite(fiches: pd.DataFrame, algo: str, k: int, options: dict) -> float:
-    """ARI moyen sur des avis tenus à part.
+def sur_avis_tenus(fiches: pd.DataFrame, algo: str, k: int, options: dict) -> tuple[float, float]:
+    """Mesures sur des avis tenus à part : (ARI moyen, silhouette moyenne).
 
     On apprend sur 80 % des avis et on range les 20 % restants, puis on compare à
     un clustering refait sur ces 20 % seuls. ARI = 1 : mêmes groupes ; 0 : hasard.
+    La silhouette est calculée sur ces 20 %, avec les groupes du modèle appris sans eux.
     """
-    scores = []
+    scores, silhouettes = [], []
     for graine in range(NB_DECOUPAGES):
         appris, tenu = train_test_split(fiches, test_size=0.2, random_state=graine)
         vecteur = VecteurFiche(**options).fit(appris)
@@ -72,7 +73,8 @@ def stabilite(fiches: pd.DataFrame, algo: str, k: int, options: dict) -> float:
         ranges = affecter(creer_modele(algo, k).fit(x_appris), x_appris, x_tenu)
         refaits = creer_modele(algo, k).fit(x_tenu).labels_
         scores.append(adjusted_rand_score(refaits, ranges))
-    return float(np.mean(scores))
+        silhouettes.append(silhouette_score(x_tenu, ranges))
+    return float(np.mean(scores)), float(np.mean(silhouettes))
 
 
 # Les trois jeux de variables comparés.
@@ -93,6 +95,7 @@ def comparer(fiches: pd.DataFrame) -> pd.DataFrame:
             modele = creer_modele(algo, k).fit(x)
             labels = modele.labels_
             inertie = sum(((x[labels == g] - x[labels == g].mean(axis=0)) ** 2).sum() for g in range(k))
+            ari, silhouette_tenue = sur_avis_tenus(fiches, algo, k, options)
             lignes.append({
                 "algo": algo,
                 "secteur": "avec" if avec_secteur else "sans",
@@ -100,7 +103,8 @@ def comparer(fiches: pd.DataFrame) -> pd.DataFrame:
                 "k": k,
                 "inertie": inertie,
                 "silhouette": silhouette_score(x, labels),
-                "stabilite_ari": stabilite(fiches, algo, k, options),
+                "silhouette_tenue": silhouette_tenue,
+                "stabilite_ari": ari,
                 "nmi_secteur": normalized_mutual_info_score(fiches["secteur"], labels),
                 "nmi_ton": normalized_mutual_info_score(fiches["ton"], labels),
                 "plus_petit_groupe": int(np.bincount(labels).min()),
@@ -134,6 +138,17 @@ def tracer_courbes(resultats: pd.DataFrame) -> None:
     figure.tight_layout()
     figure.savefig(RESULTATS / "etape7_choix_k.png", dpi=130)
     plt.close(figure)
+
+
+def contre_exemple(fiches: pd.DataFrame) -> None:
+    """Le clustering qu'on n'a pas retenu (avec ton et gravité, k = 4), pour la démonstration.
+
+    On enregistre le nombre d'avis de chaque ton dans chaque groupe : l'application
+    l'affiche sans réentraîner quoi que ce soit.
+    """
+    x = VecteurFiche(**VARIABLES["aspects+ton+gravite (0-1)"]).fit_transform(fiches)
+    groupes = pd.Series(creer_modele("kmeans", 4).fit(x).labels_, name="groupe")
+    pd.crosstab(groupes, fiches["ton"].to_numpy()).to_csv(RESULTATS / "etape7_avec_ton.csv", sep=";")
 
 
 def entrainer_et_sauvegarder(fiches: pd.DataFrame, k: int, options: dict) -> None:
@@ -185,6 +200,7 @@ def main() -> None:
     resultats = comparer(fiches)
     resultats.round(3).to_csv(RESULTATS / "etape7_comparaison.csv", sep=";", index=False)
     tracer_courbes(resultats)
+    contre_exemple(fiches)
 
     if arguments.k:
         options = {"avec_secteur": arguments.avec_secteur, **VARIABLES[arguments.variables]}

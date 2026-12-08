@@ -22,7 +22,6 @@ Coût du premier lancement : 100 appels au LLM (50 avis x 2 modes), environ 5 mi
 Les lancements suivants n'appellent plus le LLM (tout est dans le cache).
 """
 import json
-import re
 import sys
 import time
 import unicodedata

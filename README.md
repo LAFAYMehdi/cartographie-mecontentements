@@ -4,6 +4,10 @@ Projet IA BUT3 — **Sujet 1 : clustering × sorties structurées**, application
 
 Un LLM transforme un avis client en fiche structurée (secteur, aspects critiqués, ton, gravité). Un clustering regroupe ces fiches en **6 familles de problèmes**, et l'application montre le portrait de chaque famille.
 
+## Outils
+
+Python, Pydantic (schéma de la fiche), API Mistral via le SDK `openai`, scikit-learn (K-Means, CAH, ACP), pandas, matplotlib, Gradio.
+
 ## Installation et lancement
 
 Prérequis : Git et Python (testé avec Python 3.13, sous Windows).
@@ -56,8 +60,9 @@ avis (texte libre) ──LLM──> fiche structurée ──K-Means──> group
 
 | Onglet | Contenu |
 |---|---|
-| **Analyser un avis** | La fiche de l'avis, le groupe prédit et son portrait. |
+| **Analyser un avis** | La fiche de l'avis, le groupe prédit et son portrait, l'avis placé sur la carte, et un message quand le modèle hésite entre deux groupes. |
 | **Cartographie** | Tableau groupes × aspects, répartition par secteur, nuage ACP des 1 000 avis. |
+| **Version ratée contre la nôtre** | Zero-shot contre few-shot sur un même avis, et le clustering avec le ton contre le nôtre (sans connexion). |
 | **Expériences** | Les résultats des deux expériences. |
 
 ### Le rôle de chaque notion
@@ -103,16 +108,18 @@ Détails : [etape4.md](docs/etapes/etape4.md), [etape5.md](docs/etapes/etape5.md
 
 **Question** : quelles variables, quel algorithme, combien de groupes ? On compare K-Means et CAH, avec et sans le secteur, avec les aspects seuls ou avec ton et gravité, pour k de 2 à 12.
 
-Mesures : coude (inertie), silhouette, **stabilité** (ARI entre les groupes appris sur 80 % des avis et un clustering refait sur les 20 % restants), lien avec le secteur et le ton (NMI).
+Mesures : coude (inertie), silhouette (sur tous les avis, et sur 20 % **tenus à part** de l'apprentissage), **stabilité** (ARI entre les groupes appris sur 80 % des avis et un clustering refait sur les 20 % restants), lien avec le secteur et le ton (NMI).
 
 ![Courbes](results/etape7_choix_k.png)
 
 | Constat | Mesure | Décision |
 |---|---|---|
 | Avec le ton, les 4 groupes sont exactement les 4 tons | NMI ton = 1,00 | Aspects seuls |
-| K-Means bat la CAH (k = 6) | silhouette 0,18 contre 0,13, ARI 0,46 contre 0,31 | K-Means |
+| K-Means est plus stable que la CAH (k = 6) | ARI 0,46 contre 0,31 ; silhouette sur avis tenus à part 0,17 contre 0,16 | K-Means |
 | Le secteur rapproche les groupes des secteurs | NMI secteur 0,49 contre 0,39 | Sans secteur |
 | Pas de coude net, stabilité maximale à 6 | ARI 0,46 | k = 6 |
+
+Sur des avis qui n'ont pas servi à l'apprentissage, la silhouette du modèle retenu est de **0,17** (0,18 sur tous les avis) : les groupes ne tiennent pas seulement aux avis d'entraînement, mais ils restent peu séparés.
 
 **Interprétation.** Une bonne silhouette ne suffit pas : avec le ton, les scores sont meilleurs mais les groupes n'apprennent rien. Détails : [etape7.md](docs/etapes/etape7.md).
 
@@ -134,7 +141,7 @@ Mesures : coude (inertie), silhouette, **stabilité** (ARI entre les groupes app
 - **Groupes peu séparés** (silhouette 0,18) et moyennement stables (ARI 0,46) ; le choix de k reste discutable.
 - **Erreurs du LLM propagées** : une famille mal attribuée déplace l'avis dans un autre groupe.
 - **Dépendance à une API** : coût, quota, et un modèle que le fournisseur peut modifier. À température 0, 5 fiches sur 50 ont changé entre deux exécutions.
-- **Pas de filtre d'entrée** : un texte qui n'est pas un avis négatif reçoit quand même un groupe.
+- **Filtre d'entrée partiel** : le schéma oblige le LLM à citer un aspect, et devant « bonjour » il en inventait. L'application écarte les fiches dont aucun mot ne figure dans le texte, mais du charabia recopié tel quel passe encore, et un avis positif reçoit un groupe (avec un avertissement si la gravité vaut 1).
 
 ## Reproduire les résultats
 
@@ -156,7 +163,9 @@ python scripts/05_train_clustering.py --k 6
 python scripts/06_portraits.py
 ```
 
-`04_eval_extraction.py` importe le module du LLM : s'il réclame une clé, copier `.env.example` en `.env` avec n'importe quelle valeur, le cache évite tout appel.
+## Vérifications
+
+Les scripts s'arrêtent d'eux-mêmes si les données et le modèle ne correspondent plus (`assert`). Il n'y a pas de suite de tests automatisés.
 
 ## Organisation du dépôt
 
@@ -169,3 +178,7 @@ models/           modèle entraîné et portraits
 results/          tableaux et figures
 docs/etapes/      une page d'explication par étape
 ```
+
+## Contexte
+
+Projet du module IA de BUT3 informatique, réalisé en binôme par Mehdi Lafay et Eloi Dupasquier. Énoncé : [davidlaiymani/IA_BUT3](https://github.com/davidlaiymani/IA_BUT3).

@@ -14,19 +14,21 @@ python app.py
 
 Puis ouvrir http://127.0.0.1:7860.
 
-## Les trois onglets
+## Les quatre onglets
 
 | Onglet | Contenu |
 |---|---|
 | **Analyser un avis** | Texte saisi → fiche structurée (LLM, few-shot) → groupe prédit par le modèle chargé → portrait du groupe, avec l'avis placé par une étoile sur le nuage ACP et un message quand le modèle hésite entre deux groupes. |
 | **Cartographie** | Un tableau coloré groupes × familles d'aspects, des barres des groupes pour le secteur choisi, les 1 000 avis en 2D (ACP) colorés par groupe et les 6 portraits. |
+| **Version ratée contre la nôtre** | Pour l'exposé : le même avis en zero-shot et en few-shot (réponses enregistrées à l'étape 5, ordre A/B variable, réponse cachée), puis les tons dans le clustering écarté et dans le nôtre. |
 | **Expériences** | Les tableaux et figures des étapes 5 et 7. |
 
 ## Choix techniques
 
 - **Chargement unique au démarrage** : `pipeline.joblib`, `portraits.json` et les fiches. Aucun réentraînement pendant l'utilisation.
 - **Fiches pré-calculées** : si le texte est exactement un avis du jeu (bouton « Avis du jeu au hasard »), on reprend sa fiche de l'étape 6 sans appeler le LLM. La démonstration reste possible sans connexion ni clé. L'écran indique l'origine de la fiche.
-- **Import tardif du LLM** : `src/config.py` refuse de se charger sans clé. L'application ne l'importe qu'au moment d'analyser un texte nouveau, pour démarrer même sans clé.
+- **Clé exigée au moment de l'appel** : `exiger_cle()` (`src/config.py`) n'échoue que lorsqu'on veut vraiment appeler le LLM. L'application et les scripts qui relisent un cache fonctionnent sans clé.
+- **Fiches inventées écartées** : le schéma impose au moins un aspect, donc devant « bonjour » le LLM recopiait ses exemples (restaurant, en colère, 5/5). On vérifie qu'au moins un mot relevé figure dans le texte.
 - **Erreurs** : clé absente ou refusée, quota dépassé, réseau coupé, fiche invalide donnent chacun un message clair, sans plantage.
 - **ACP calculée au démarrage** : elle sert seulement à dessiner, le groupe vient du modèle sauvegardé.
 
@@ -46,7 +48,7 @@ Puis ouvrir http://127.0.0.1:7860.
 
 ## Limites
 
-- Un texte qui n'est pas un avis négatif reçoit quand même une fiche et un groupe : K-Means range toujours dans le groupe le plus proche.
+- Le contrôle des mots est partiel : du charabia recopié tel quel par le LLM passe. Un avis positif reçoit un groupe (avec un avertissement si la gravité vaut 1), car K-Means range toujours dans le groupe le plus proche.
 - Sans clé, seuls les avis du jeu peuvent être analysés.
 
 ## À retenir pour l'oral
