@@ -36,11 +36,10 @@ import matplotlib
 matplotlib.use("Agg")  # pas de fenêtre : on enregistre directement les figures en PNG
 import matplotlib.pyplot as plt
 import pandas as pd
-from openai import RateLimitError
 from sklearn.metrics import ConfusionMatrixDisplay
 
 from src.config import LLM_MODEL
-from src.llm import extraire_fiche
+from src.llm import PAUSE_ENTRE_APPELS_S, appeler_llm
 from src.schema import Ton
 
 REFERENCE = RACINE / "data" / "annotations.csv"
@@ -50,13 +49,8 @@ CACHE = RACINE / "data" / "etape5_reponses_llm.jsonl"
 RESULTATS = RACINE / "results"
 
 MODES_LLM = ("zero_shot", "few_shot")
-# Pause entre deux appels : l'offre gratuite de Mistral limite le nombre de requêtes
-# par seconde. Mieux vaut attendre un peu à chaque appel que de se faire refuser.
-PAUSE_ENTRE_APPELS_S = 1.5
-# Le SDK openai réessaie déjà seul sur une erreur 429 (max_retries=5 dans src/llm.py),
-# mais avec des attentes courtes. Si le quota reste dépassé, on attend plus longtemps ici.
-ATTENTE_APRES_429_S = 30
-NB_ESSAIS_APRES_429 = 3
+# Pause entre appels et gestion des erreurs 429 : voir appeler_llm dans src/llm.py
+# (déplacée là à l'étape 6 pour être réutilisée par l'extraction en lot).
 
 # Même regex que scripts/01_prepare_data.py (copiée : un nom de fichier qui commence
 # par un chiffre ne peut pas être importé). Elle lit le secteur dans « pour ce service (hôtel) ».
@@ -132,32 +126,6 @@ def charger_cache() -> dict:
         return {}
     lignes = [json.loads(ligne) for ligne in CACHE.read_text(encoding="utf-8").splitlines() if ligne]
     return {(ligne["mode"], ligne["id_source"]): ligne for ligne in lignes}
-
-
-def appeler_llm(texte: str, mode: str) -> dict:
-    """Extrait une fiche et renvoie tout ce qu'on veut mesurer : fiche, durée, tentatives, jetons.
-
-    Une erreur 429 (quota dépassé) n'est pas une erreur du modèle : on attend et on
-    recommence. Un échec de validation après 3 tentatives (RuntimeError de src/llm.py),
-    lui, est une vraie erreur du modèle : on l'enregistre avec fiche = None.
-    """
-    for essai in range(1, NB_ESSAIS_APRES_429 + 1):
-        journal = {}
-        debut = time.perf_counter()
-        try:
-            fiche = extraire_fiche(texte, mode=mode, journal=journal).model_dump()
-            erreur = None
-        except RateLimitError:
-            print(f"  Quota dépassé (429), attente de {ATTENTE_APRES_429_S} s (essai {essai}/{NB_ESSAIS_APRES_429})")
-            time.sleep(ATTENTE_APRES_429_S)
-            continue
-        except RuntimeError as exception:
-            fiche, erreur = None, str(exception)
-        # Durée de l'appel complet, nouvelles tentatives comprises : c'est ce que
-        # coûtera vraiment chaque avis lors de l'extraction en lot de l'étape 6.
-        duree = time.perf_counter() - debut
-        return {"fiche": fiche, "erreur": erreur, "duree_s": round(duree, 3), **journal}
-    raise RuntimeError("Quota toujours dépassé : relancer le script plus tard (le cache garde ce qui est fait).")
 
 
 def extraire_avec_cache(reference: pd.DataFrame) -> dict:
