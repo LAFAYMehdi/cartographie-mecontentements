@@ -1,0 +1,133 @@
+algo;secteur;variables;k;inertie;silhouette;stabilite_ari;nmi_secteur;nmi_ton;plus_petit_groupe
+kmeans;sans;aspects;2;1776.614;0.138;0.319;0.132;0.012;334
+kmeans;sans;aspects;3;1590.01;0.15;0.233;0.21;0.01;279
+kmeans;sans;aspects;4;1456.193;0.17;0.302;0.349;0.005;203
+kmeans;sans;aspects;5;1358.052;0.166;0.373;0.366;0.003;152
+kmeans;sans;aspects;6;1260.517;0.18;0.455;0.387;0.004;120
+kmeans;sans;aspects;7;1195.618;0.185;0.42;0.414;0.011;97
+kmeans;sans;aspects;8;1140.324;0.193;0.397;0.451;0.006;88
+kmeans;sans;aspects;9;1094.12;0.193;0.423;0.484;0.008;67
+kmeans;sans;aspects;10;1059.282;0.206;0.39;0.443;0.01;79
+kmeans;sans;aspects;11;1007.376;0.201;0.422;0.454;0.016;62
+kmeans;sans;aspects;12;970.157;0.218;0.423;0.445;0.013;41
+kmeans;sans;aspects+ton+gravite (0-1);2;2490.517;0.127;1.0;0.004;0.649;354
+kmeans;sans;aspects+ton+gravite (0-1);3;2251.599;0.159;0.607;0.007;0.889;256
+kmeans;sans;aspects+ton+gravite (0-1);4;2033.63;0.195;0.917;0.01;1.0;190
+kmeans;sans;aspects+ton+gravite (0-1);5;1940.116;0.159;0.809;0.042;0.919;144
+kmeans;sans;aspects+ton+gravite (0-1);6;1866.688;0.147;0.692;0.106;0.779;106
+kmeans;sans;aspects+ton+gravite (0-1);7;1804.327;0.144;0.648;0.144;0.832;83
+kmeans;sans;aspects+ton+gravite (0-1);8;1756.827;0.136;0.585;0.142;0.802;74
+kmeans;sans;aspects+ton+gravite (0-1);9;1706.16;0.14;0.52;0.186;0.739;64
+kmeans;sans;aspects+ton+gravite (0-1);10;1644.445;0.143;0.499;0.188;0.748;62
+kmeans;sans;aspects+ton+gravite (0-1);11;1596.668;0.143;0.454;0.187;0.727;65
+kmeans;sans;aspects+ton+gravite (0-1);12;1567.455;0.144;0.443;0.231;0.711;57
+kmeans;sans;aspects+ton+gravite (standardisee);2;2761.222;0.245;0.811;0.004;0.649;354
+kmeans;sans;aspects+ton+gravite (standardisee);3;2335.272;0.218;1.0;0.006;0.869;201
+kmeans;sans;aspects+ton+gravite (standardisee);4;2112.654;0.245;1.0;0.01;1.0;190
+kmeans;sans;aspects+ton+gravite (standardisee);5;2019.21;0.182;0.789;0.064;0.924;113
+kmeans;sans;aspects+ton+gravite (standardisee);6;1946.098;0.16;0.653;0.103;0.872;107
+kmeans;sans;aspects+ton+gravite (standardisee);7;1887.187;0.161;0.608;0.135;0.828;107
+kmeans;sans;aspects+ton+gravite (standardisee);8;1820.289;0.163;0.545;0.128;0.801;82
+kmeans;sans;aspects+ton+gravite (standardisee);9;1776.357;0.134;0.529;0.15;0.768;62
+kmeans;sans;aspects+ton+gravite (standardisee);10;1720.203;0.141;0.551;0.184;0.747;67
+kmeans;sans;aspects+ton+gravite (standardisee);11;1680.816;0.137;0.48;0.186;0.731;60
+kmeans;sans;aspects+ton+gravite (standardisee);12;1625.557;0.153;0.441;0.244;0.712;36
+kmeans;avec;aspects;2;2716.126;0.099;0.351;0.191;0.004;407
+kmeans;avec;aspects;3;2505.977;0.117;0.264;0.335;0.002;206
+kmeans;avec;aspects;4;2336.827;0.131;0.321;0.407;0.002;182
+kmeans;avec;aspects;5;2231.554;0.129;0.427;0.428;0.005;167
+kmeans;avec;aspects;6;2095.539;0.141;0.472;0.494;0.003;121
+kmeans;avec;aspects;7;2014.612;0.145;0.465;0.509;0.004;74
+kmeans;avec;aspects;8;1942.184;0.15;0.421;0.526;0.006;81
+kmeans;avec;aspects;9;1887.124;0.153;0.424;0.575;0.005;43
+kmeans;avec;aspects;10;1823.099;0.157;0.442;0.584;0.006;63
+kmeans;avec;aspects;11;1765.173;0.17;0.427;0.61;0.005;49
+kmeans;avec;aspects;12;1689.996;0.177;0.45;0.632;0.007;48
+kmeans;avec;aspects+ton+gravite (0-1);2;3449.315;0.093;1.0;0.004;0.649;354
+kmeans;avec;aspects+ton+gravite (0-1);3;3209.7;0.116;0.803;0.007;0.889;256
+kmeans;avec;aspects+ton+gravite (0-1);4;2991.078;0.142;0.815;0.01;1.0;190
+kmeans;avec;aspects+ton+gravite (0-1);5;2889.634;0.112;0.684;0.063;0.923;119
+kmeans;avec;aspects+ton+gravite (0-1);6;2805.75;0.104;0.536;0.139;0.765;119
+kmeans;avec;aspects+ton+gravite (0-1);7;2732.32;0.114;0.503;0.288;0.593;70
+kmeans;avec;aspects+ton+gravite (0-1);8;2679.136;0.096;0.453;0.254;0.608;65
+kmeans;avec;aspects+ton+gravite (0-1);9;2599.041;0.115;0.451;0.364;0.495;61
+kmeans;avec;aspects+ton+gravite (0-1);10;2555.048;0.105;0.333;0.341;0.507;68
+kmeans;avec;aspects+ton+gravite (0-1);11;2512.433;0.107;0.366;0.345;0.548;36
+kmeans;avec;aspects+ton+gravite (0-1);12;2440.872;0.115;0.29;0.458;0.385;36
+kmeans;avec;aspects+ton+gravite (standardisee);2;3720.02;0.197;0.878;0.004;0.649;354
+kmeans;avec;aspects+ton+gravite (standardisee);3;3293.665;0.166;1.0;0.006;0.869;201
+kmeans;avec;aspects+ton+gravite (standardisee);4;3070.102;0.185;1.0;0.01;1.0;190
+kmeans;avec;aspects+ton+gravite (standardisee);5;2968.635;0.135;0.779;0.063;0.923;119
+kmeans;avec;aspects+ton+gravite (standardisee);6;2901.172;0.12;0.684;0.112;0.817;119
+kmeans;avec;aspects+ton+gravite (standardisee);7;2830.802;0.123;0.639;0.117;0.814;92
+kmeans;avec;aspects+ton+gravite (standardisee);8;2752.458;0.118;0.595;0.167;0.801;78
+kmeans;avec;aspects+ton+gravite (standardisee);9;2693.44;0.105;0.546;0.206;0.773;72
+kmeans;avec;aspects+ton+gravite (standardisee);10;2653.082;0.104;0.484;0.242;0.735;59
+kmeans;avec;aspects+ton+gravite (standardisee);11;2606.777;0.125;0.465;0.221;0.746;35
+kmeans;avec;aspects+ton+gravite (standardisee);12;2562.128;0.099;0.426;0.258;0.711;43
+cah;sans;aspects;2;1856.821;0.101;0.141;0.172;0.001;316
+cah;sans;aspects;3;1705.475;0.111;0.203;0.273;0.002;218
+cah;sans;aspects;4;1596.251;0.114;0.264;0.311;0.003;189
+cah;sans;aspects;5;1501.607;0.12;0.31;0.334;0.003;100
+cah;sans;aspects;6;1409.78;0.127;0.313;0.366;0.004;68
+cah;sans;aspects;7;1328.161;0.135;0.326;0.396;0.005;68
+cah;sans;aspects;8;1247.546;0.152;0.357;0.42;0.005;68
+cah;sans;aspects;9;1186.71;0.16;0.362;0.434;0.005;53
+cah;sans;aspects;10;1127.938;0.173;0.359;0.453;0.006;53
+cah;sans;aspects;11;1087.395;0.179;0.364;0.453;0.007;46
+cah;sans;aspects;12;1048.532;0.179;0.364;0.457;0.007;41
+cah;sans;aspects+ton+gravite (0-1);2;2490.517;0.127;0.906;0.004;0.649;354
+cah;sans;aspects+ton+gravite (0-1);3;2251.599;0.159;0.653;0.007;0.889;256
+cah;sans;aspects+ton+gravite (0-1);4;2033.63;0.195;0.896;0.01;1.0;190
+cah;sans;aspects+ton+gravite (0-1);5;1964.551;0.147;0.754;0.056;0.928;99
+cah;sans;aspects+ton+gravite (0-1);6;1900.358;0.144;0.654;0.097;0.876;99
+cah;sans;aspects+ton+gravite (0-1);7;1846.124;0.137;0.6;0.126;0.841;75
+cah;sans;aspects+ton+gravite (0-1);8;1792.338;0.121;0.577;0.153;0.812;42
+cah;sans;aspects+ton+gravite (0-1);9;1741.35;0.123;0.541;0.174;0.781;42
+cah;sans;aspects+ton+gravite (0-1);10;1695.805;0.121;0.517;0.191;0.759;42
+cah;sans;aspects+ton+gravite (0-1);11;1652.543;0.116;0.5;0.216;0.733;42
+cah;sans;aspects+ton+gravite (0-1);12;1614.141;0.116;0.478;0.233;0.722;37
+cah;sans;aspects+ton+gravite (standardisee);2;2761.222;0.245;0.99;0.004;0.649;354
+cah;sans;aspects+ton+gravite (standardisee);3;2335.75;0.218;0.986;0.006;0.873;200
+cah;sans;aspects+ton+gravite (standardisee);4;2112.654;0.245;0.956;0.01;1.0;190
+cah;sans;aspects+ton+gravite (standardisee);5;2039.768;0.174;0.784;0.059;0.927;104
+cah;sans;aspects+ton+gravite (standardisee);6;1973.452;0.179;0.69;0.099;0.876;101
+cah;sans;aspects+ton+gravite (standardisee);7;1917.94;0.151;0.64;0.135;0.833;80
+cah;sans;aspects+ton+gravite (standardisee);8;1871.518;0.148;0.625;0.153;0.808;63
+cah;sans;aspects+ton+gravite (standardisee);9;1826.483;0.142;0.619;0.171;0.783;48
+cah;sans;aspects+ton+gravite (standardisee);10;1783.232;0.112;0.567;0.198;0.755;48
+cah;sans;aspects+ton+gravite (standardisee);11;1744.673;0.114;0.516;0.215;0.743;37
+cah;sans;aspects+ton+gravite (standardisee);12;1706.569;0.114;0.492;0.236;0.719;37
+cah;avec;aspects;2;2774.1;0.082;0.215;0.262;0.0;212
+cah;avec;aspects;3;2580.056;0.095;0.397;0.42;0.002;166
+cah;avec;aspects;4;2449.552;0.104;0.376;0.542;0.002;166
+cah;avec;aspects;5;2325.69;0.112;0.381;0.619;0.002;159
+cah;avec;aspects;6;2211.944;0.125;0.446;0.671;0.003;113
+cah;avec;aspects;7;2119.585;0.131;0.468;0.704;0.004;77
+cah;avec;aspects;8;2037.117;0.143;0.466;0.735;0.004;77
+cah;avec;aspects;9;1956.161;0.148;0.498;0.752;0.004;38
+cah;avec;aspects;10;1882.254;0.157;0.485;0.773;0.004;38
+cah;avec;aspects;11;1810.74;0.169;0.474;0.794;0.004;38
+cah;avec;aspects;12;1739.604;0.181;0.498;0.817;0.005;38
+cah;avec;aspects+ton+gravite (0-1);2;3593.637;0.061;0.115;0.238;0.0;196
+cah;avec;aspects+ton+gravite (0-1);3;3408.552;0.066;0.33;0.408;0.003;196
+cah;avec;aspects+ton+gravite (0-1);4;3283.429;0.069;0.282;0.491;0.006;138
+cah;avec;aspects+ton+gravite (0-1);5;3168.858;0.07;0.291;0.551;0.006;78
+cah;avec;aspects+ton+gravite (0-1);6;3068.974;0.073;0.322;0.591;0.006;78
+cah;avec;aspects+ton+gravite (0-1);7;2969.868;0.081;0.325;0.641;0.006;75
+cah;avec;aspects+ton+gravite (0-1);8;2880.182;0.091;0.324;0.673;0.008;73
+cah;avec;aspects+ton+gravite (0-1);9;2799.997;0.09;0.321;0.686;0.015;73
+cah;avec;aspects+ton+gravite (0-1);10;2730.738;0.094;0.325;0.7;0.015;40
+cah;avec;aspects+ton+gravite (0-1);11;2664.3;0.101;0.319;0.716;0.015;40
+cah;avec;aspects+ton+gravite (0-1);12;2598.697;0.1;0.327;0.711;0.063;40
+cah;avec;aspects+ton+gravite (standardisee);2;3730.152;0.194;0.911;0.004;0.616;358
+cah;avec;aspects+ton+gravite (standardisee);3;3324.916;0.161;0.858;0.01;0.821;194
+cah;avec;aspects+ton+gravite (standardisee);4;3219.691;0.143;0.687;0.074;0.76;144
+cah;avec;aspects+ton+gravite (standardisee);5;3134.464;0.096;0.568;0.144;0.714;76
+cah;avec;aspects+ton+gravite (standardisee);6;3054.052;0.088;0.558;0.209;0.699;76
+cah;avec;aspects+ton+gravite (standardisee);7;2976.607;0.091;0.494;0.249;0.673;72
+cah;avec;aspects+ton+gravite (standardisee);8;2902.927;0.094;0.506;0.299;0.64;72
+cah;avec;aspects+ton+gravite (standardisee);9;2833.071;0.093;0.491;0.322;0.64;64
+cah;avec;aspects+ton+gravite (standardisee);10;2775.183;0.095;0.49;0.342;0.63;42
+cah;avec;aspects+ton+gravite (standardisee);11;2718.904;0.1;0.463;0.382;0.607;42
+cah;avec;aspects+ton+gravite (standardisee);12;2671.83;0.089;0.465;0.416;0.586;42
