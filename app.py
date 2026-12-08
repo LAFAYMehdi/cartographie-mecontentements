@@ -156,6 +156,48 @@ def avis_au_hasard() -> str:
 # ---------------------------------------------------------------------------
 # Onglet « Cartographie »
 # ---------------------------------------------------------------------------
+def chaleur():
+    """Tableau coloré : part des avis de chaque groupe qui citent chaque famille d'aspects."""
+    familles = list(LIBELLES_FAMILLE)
+    parts = np.array([
+        [FICHES.loc[FICHES["groupe"] == g, "aspects"].map(lambda a: f in a).mean() for f in familles]
+        for g in PORTRAITS
+    ])
+    figure, axe = plt.subplots(figsize=(10, 5))
+    # Une seule teinte, de clair (rare) à foncé (fréquent) : la couleur code une quantité.
+    axe.imshow(parts, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+    for (ligne, colonne), part in np.ndenumerate(parts):
+        axe.text(colonne, ligne, f"{part * 100:.0f}", ha="center", va="center", fontsize=9,
+                 color="white" if part > 0.55 else "#222222")
+    axe.set_xticks(range(len(familles)), [libelle(f) for f in familles], rotation=40, ha="right")
+    axe.set_yticks(range(len(PORTRAITS)), [p["nom"] for p in PORTRAITS.values()])
+    axe.tick_params(length=0)
+    axe.spines[:].set_visible(False)
+    axe.set_title("De quoi se plaint-on dans chaque groupe ? (% des avis du groupe)")
+    figure.tight_layout()
+    plt.close(figure)
+    return figure
+
+
+def barres(secteur: str):
+    """Nombre d'avis par groupe pour le secteur choisi (barres triées, la plus longue en haut)."""
+    fiches = FICHES if secteur == TOUS else FICHES[FICHES["secteur"] == secteur]
+    comptes = fiches["groupe"].value_counts().reindex(list(PORTRAITS), fill_value=0).sort_values()
+    figure, axe = plt.subplots(figsize=(10, 3.8))
+    dessin = axe.barh([PORTRAITS[g]["nom"] for g in comptes.index], comptes.values,
+                      height=0.65, color="#2a78d6")
+    axe.bar_label(dessin, labels=[f"{n} ({n / len(fiches):.0%})" for n in comptes.values],
+                  padding=4, fontsize=9)
+    axe.set_xlim(0, comptes.max() * 1.18)
+    axe.set_xticks([])
+    axe.tick_params(length=0)
+    axe.spines[["top", "right", "bottom"]].set_visible(False)
+    axe.set_title(f"Types de problèmes — {secteur} ({len(fiches)} avis)")
+    figure.tight_layout()
+    plt.close(figure)
+    return figure
+
+
 def carte(secteur: str):
     choisis = np.ones(len(FICHES), bool) if secteur == TOUS else (FICHES["secteur"] == secteur).to_numpy()
     figure, axe = plt.subplots(figsize=(9, 6))
@@ -204,9 +246,13 @@ with gr.Blocks(title="Cartographie des mécontentements") as demo:
         hasard.click(avis_au_hasard, None, saisie)
 
     with gr.Tab("Cartographie"):
+        gr.Plot(chaleur(), show_label=False)
         filtre = gr.Dropdown([TOUS] + sorted(FICHES["secteur"].unique()), value=TOUS, label="Secteur")
-        graphique = gr.Plot()
+        histogramme = gr.Plot(show_label=False)
+        graphique = gr.Plot(show_label=False)
+        filtre.change(barres, filtre, histogramme)
         filtre.change(carte, filtre, graphique)
+        demo.load(barres, filtre, histogramme)
         demo.load(carte, filtre, graphique)
         for p in PORTRAITS.values():
             with gr.Accordion(f"{p['nom']} ({p['effectif']} avis)", open=False):
