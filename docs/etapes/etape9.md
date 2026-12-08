@@ -19,7 +19,7 @@ Puis ouvrir http://127.0.0.1:7860.
 | Onglet | Contenu |
 |---|---|
 | **Analyser un avis** | Texte saisi → fiche structurée (LLM, few-shot) → groupe prédit par le modèle chargé → portrait du groupe. |
-| **Cartographie** | Les 1 000 avis en 2D (ACP), colorés par groupe, avec un filtre par secteur et les 6 portraits. |
+| **Cartographie** | Un tableau coloré groupes × familles d'aspects, des barres des groupes pour le secteur choisi, les 1 000 avis en 2D (ACP) colorés par groupe et les 6 portraits. |
 | **Expériences** | Les tableaux et figures des étapes 5 et 7. |
 
 ## Choix techniques
